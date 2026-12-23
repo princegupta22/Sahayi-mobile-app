@@ -8,42 +8,79 @@ import '../../theme/app_theme.dart';
 import '../../l10n/strings.dart';
 import '../../widgets/auth_header.dart';
 import '../../widgets/primary_button.dart';
+import '../auth/login_screen.dart';
 
-/// Checkout for a one-time [PaymentPurpose]. Pops `true` once the server
-/// confirms the payment.
-class PaymentScreen extends StatefulWidget {
-  final PaymentPurpose purpose;
-  const PaymentScreen({super.key, required this.purpose});
+/// Shows [child] (the app) only once the account has paid the one-time ₹149.
+/// Otherwise shows the checkout. Used right after signup / login / app start.
+class AccessGate extends StatefulWidget {
+  final Widget child;
+  const AccessGate({super.key, required this.child});
 
-  /// True once [purpose] is paid, opening this screen first if it isn't.
-  static Future<bool> ensurePaid(
-    BuildContext context,
-    PaymentPurpose purpose,
-  ) async {
-    final auth = context.read<AuthProvider>();
-    if (auth.hasPaid(purpose)) return true;
-    try {
-      if (await auth.refreshPaid(purpose)) return true;
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(S.read(context, errorKeyFor(e)))),
-        );
-      }
-      return false;
-    }
-    if (!context.mounted) return false;
-    final paid = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => PaymentScreen(purpose: purpose)),
-    );
-    return paid == true;
+  @override
+  State<AccessGate> createState() => _AccessGateState();
+}
+
+class _AccessGateState extends State<AccessGate> {
+  bool _checking = true;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
   }
+
+  Future<void> _check() async {
+    setState(() {
+      _checking = true;
+      _failed = false;
+    });
+    try {
+      await context.read<AuthProvider>().refreshPaid();
+    } catch (_) {
+      _failed = true;
+    }
+    if (mounted) setState(() => _checking = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_checking) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (_failed) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(S.of(context, 'err_network'), textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                PrimaryButton(label: S.of(context, 'retry'), onPressed: _check),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    final paid = context.watch<AuthProvider>().hasPaid;
+    return paid ? widget.child : const PaymentScreen();
+  }
+}
+
+/// Checkout for the one-time ₹149 that unlocks the app. Cannot be skipped;
+/// once the server confirms, [AccessGate] swaps it for the app.
+class PaymentScreen extends StatefulWidget {
+  const PaymentScreen({super.key});
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
+  static const _purpose = PaymentPurpose.access;
   bool _loading = false;
 
   Future<void> _pay() async {
@@ -51,7 +88,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     setState(() => _loading = true);
     try {
       final outcome = await PaymentService.pay(
-        purpose: widget.purpose,
+        purpose: _purpose,
         userId: auth.userId!,
       );
       if (!mounted || outcome == PaymentOutcome.cancelled) return;
@@ -62,13 +99,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
         return;
       }
       // Trust the server, not the checkout callback.
-      if (!await auth.refreshPaid(widget.purpose)) {
-        throw StateError('payment_failed');
-      }
+      if (!await auth.refreshPaid()) throw StateError('payment_failed');
       if (!mounted) return;
-      await _showSuccess();
-      if (!mounted) return;
-      Navigator.of(context).pop(true);
+      await _showSuccess(); // AccessGate then shows the app
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -77,6 +110,15 @@ class _PaymentScreenState extends State<PaymentScreen> {
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Future<void> _signOut() async {
+    await context.read<AuthProvider>().signOut();
+    if (!mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      (route) => false,
+    );
   }
 
   Future<void> _showSuccess() => showDialog(
@@ -122,120 +164,117 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final listing = widget.purpose == PaymentPurpose.listing;
-    final perks = listing
-        ? ['perk_listed', 'perk_get_contacted', 'perk_edit_anytime']
-        : ['perk_message', 'perk_call', 'perk_all_workers'];
+    const perks = ['perk_listing', 'perk_contacts', 'perk_message'];
 
-    return Scaffold(
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AuthHeader(
-            showBack: true,
-            title: S.of(
-              context,
-              listing ? 'listing_fee_title' : 'unlock_contact',
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AuthHeader(
+              title: S.of(context, 'access_title'),
+              subtitle: S.of(context, 'access_subtitle'),
             ),
-            subtitle: S.of(
-              context,
-              listing ? 'listing_fee_subtitle' : 'unlock_subtitle',
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-              child: Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: AppColors.divider),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.leaf.withValues(alpha: 0.10),
-                      blurRadius: 24,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      S.of(context, listing ? 'listing_fee' : 'unlock_fee'),
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+                child: Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppColors.divider),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.leaf.withValues(alpha: 0.10),
+                        blurRadius: 24,
+                        offset: const Offset(0, 10),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      widget.purpose.price,
-                      style: const TextStyle(
-                        fontSize: 56,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.forest,
-                      ),
-                    ),
-                    Text(
-                      S.of(context, 'incl_taxes'),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.forest,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      S.of(context, 'one_time'),
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-                    const Divider(),
-                    const SizedBox(height: 18),
-                    for (final (i, key) in perks.indexed) ...[
-                      if (i > 0) const SizedBox(height: 12),
-                      _Perk(text: S.of(context, key)),
                     ],
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        S.of(context, 'access_fee'),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _purpose.price,
+                        style: const TextStyle(
+                          fontSize: 56,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.forest,
+                        ),
+                      ),
+                      Text(
+                        S.of(context, 'incl_taxes'),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.forest,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        S.of(context, 'one_time'),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      const Divider(),
+                      const SizedBox(height: 18),
+                      for (final (i, key) in perks.indexed) ...[
+                        if (i > 0) const SizedBox(height: 12),
+                        _Perk(text: S.of(context, key)),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!PaymentService.supported) ...[
+                      Text(
+                        S.of(context, 'err_android_only'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    PrimaryButton(
+                      label: S.of(context, 'pay_now'),
+                      loading: _loading,
+                      // Purchases only exist on Android (Google Play).
+                      onPressed: PaymentService.supported ? _pay : null,
+                    ),
+                    TextButton(
+                      onPressed: _loading ? null : _signOut,
+                      child: Text(S.of(context, 'logout')),
+                    ),
                   ],
                 ),
               ),
             ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (!PaymentService.supported) ...[
-                    Text(
-                      S.of(context, 'err_android_only'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                  PrimaryButton(
-                label: S.of(context, 'pay_now'),
-                loading: _loading,
-                // Purchases only exist on Android (Google Play).
-                onPressed: PaymentService.supported ? _pay : null,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

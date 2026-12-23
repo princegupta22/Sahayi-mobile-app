@@ -15,7 +15,8 @@ class ListingPhoto {
 
 class WorkerDirectory extends ChangeNotifier {
   /// Every column except phone, which only worker_phone() hands out.
-  static const _columns = 'id, user_id, name, category_en, category_ml, city, '
+  static const _columns =
+      'id, user_id, name, category_en, category_ml, city, '
       'country, experience_years, about, rating, rating_count, photo_url, work_photo_urls, '
       'is_available, custom_service, phone_public, allow_messages';
 
@@ -71,8 +72,10 @@ class WorkerDirectory extends ChangeNotifier {
           ? null
           : Worker.fromMap({
               ...mine,
-              'phone': await supabase
-                  .rpc('worker_phone', params: {'wid': mine['id']}),
+              'phone': await supabase.rpc(
+                'worker_phone',
+                params: {'wid': mine['id']},
+              ),
             });
     } catch (e) {
       _error = e;

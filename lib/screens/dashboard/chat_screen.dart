@@ -1,15 +1,21 @@
 import 'dart:async';
+import 'dart:typed_data';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show PostgrestException, StorageException;
 import '../../config/supabase_config.dart';
 import '../../l10n/app_language.dart';
 import '../../l10n/strings.dart';
 import '../../models/message.dart';
 import '../../providers/conversations_provider.dart';
 import '../../services/app_errors.dart';
+import '../../services/chat_files.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/time_format.dart';
+import '../../widgets/chat_attachments.dart';
+import '../../widgets/chat_composer.dart';
 import '../../widgets/worker_avatar.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -38,6 +44,8 @@ class _ChatScreenState extends State<ChatScreen> {
   Stream<List<ChatMessage>>? _stream;
   Object? _error;
   bool _sending = false;
+  bool _uploading = false;
+  final _playback = VoicePlayback();
   int _lastMarkedUnread = -1;
 
   String get _me => supabase.auth.currentUser!.id;
@@ -66,12 +74,14 @@ class _ChatScreenState extends State<ChatScreen> {
             .stream(primaryKey: ['id'])
             .eq('conversation_id', id)
             .order('created_at', ascending: true)
-            .map((rows) => rows.map(ChatMessage.fromMap).toList()
-              // Oldest first, regardless of how realtime delivers rows.
-              ..sort((a, b) {
-                final c = a.createdAt.compareTo(b.createdAt);
-                return c != 0 ? c : a.id.compareTo(b.id);
-              }));
+            .map(
+              (rows) => rows.map(ChatMessage.fromMap).toList()
+                // Oldest first, regardless of how realtime delivers rows.
+                ..sort((a, b) {
+                  final c = a.createdAt.compareTo(b.createdAt);
+                  return c != 0 ? c : a.id.compareTo(b.id);
+                }),
+            );
       });
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -103,23 +113,90 @@ class _ChatScreenState extends State<ChatScreen> {
     } catch (e) {
       if (!mounted) return;
       _input.text = text;
-      // RLS rejects the insert when the other person turned messages off.
-      final blocked = e is PostgrestException && e.code == '42501';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            S.read(context, blocked ? 'messages_disabled' : 'send_failed'),
-          ),
-        ),
-      );
+      _showSendError(e);
     } finally {
       if (mounted) setState(() => _sending = false);
     }
   }
 
+  void _showSnack(String key) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(S.read(context, key))));
+  }
+
+  void _showSendError(Object e) {
+    // RLS rejects the insert or upload when the other person turned messages
+    // off.
+    final blocked =
+        (e is PostgrestException && e.code == '42501') ||
+        (e is StorageException && e.statusCode == '403');
+    _showSnack(blocked ? 'messages_disabled' : 'send_failed');
+  }
+
+  Future<void> _upload(Future<void> Function(String conversationId) job) async {
+    final id = _conversationId;
+    if (id == null || _uploading) return;
+    setState(() => _uploading = true);
+    try {
+      await job(id);
+    } catch (e) {
+      if (mounted) _showSendError(e);
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
+  }
+
+  void _sendVoice(Uint8List bytes, Duration length) {
+    _upload(
+      (id) => ChatFiles.send(
+        conversationId: id,
+        type: 'voice',
+        bytes: bytes,
+        fileName: 'voice.m4a',
+        preview: '🎤 ${formatDuration(length)}',
+        durationMs: length.inMilliseconds,
+      ),
+    );
+  }
+
+  Future<void> _attachDocument() async {
+    if (_conversationId == null) return;
+    final PlatformFile? file;
+    try {
+      file = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ChatFiles.documentExtensions,
+      );
+    } catch (_) {
+      if (mounted) _showSnack('file_open_failed');
+      return;
+    }
+    if (file == null || !mounted) return;
+    final name = file.name;
+    if (!ChatFiles.documentExtensions.contains(ChatFiles.extensionOf(name))) {
+      return _showSnack('file_type_not_allowed');
+    }
+    final size = await file.length();
+    if (!mounted) return;
+    if (size != null && size > ChatFiles.maxBytes) {
+      return _showSnack('file_too_large');
+    }
+    await _upload(
+      (id) async => ChatFiles.send(
+        conversationId: id,
+        type: 'document',
+        bytes: await file!.readAsBytes(),
+        fileName: name,
+        preview: '📄 $name',
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _input.dispose();
+    _playback.dispose();
     super.dispose();
   }
 
@@ -145,12 +222,18 @@ class _ChatScreenState extends State<ChatScreen> {
                   Text(
                     widget.otherName,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   if (widget.subtitle != null)
                     Text(
                       widget.subtitle!,
-                      style: const TextStyle(fontSize: 11.5, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                 ],
               ),
@@ -161,7 +244,14 @@ class _ChatScreenState extends State<ChatScreen> {
       body: Column(
         children: [
           Expanded(child: _buildMessages()),
-          _buildInput(),
+          ChatComposer(
+            input: _input,
+            onSendText: _send,
+            onAttach: _attachDocument,
+            onRecordStart: _playback.stop,
+            onSendVoice: _sendVoice,
+            busy: _uploading,
+          ),
         ],
       ),
     );
@@ -173,30 +263,40 @@ class _ChatScreenState extends State<ChatScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(S.of(context, errorKeyFor(_error!)),
-                style: const TextStyle(color: AppColors.textSecondary)),
+            Text(
+              S.of(context, errorKeyFor(_error!)),
+              style: const TextStyle(color: AppColors.textSecondary),
+            ),
             TextButton(onPressed: _open, child: Text(S.of(context, 'retry'))),
           ],
         ),
       );
     }
     if (_stream == null) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.leaf));
+      return const Center(
+        child: CircularProgressIndicator(color: AppColors.leaf),
+      );
     }
     return StreamBuilder<List<ChatMessage>>(
       stream: _stream,
       builder: (context, snap) {
         if (snap.hasError) {
           return Center(
-            child: Text(S.of(context, 'err_network'),
-                style: const TextStyle(color: AppColors.textSecondary)),
+            child: Text(
+              S.of(context, 'err_network'),
+              style: const TextStyle(color: AppColors.textSecondary),
+            ),
           );
         }
         final messages = snap.data;
         if (messages == null) {
-          return const Center(child: CircularProgressIndicator(color: AppColors.leaf));
+          return const Center(
+            child: CircularProgressIndicator(color: AppColors.leaf),
+          );
         }
-        WidgetsBinding.instance.addPostFrameCallback((_) => _markReadIfNeeded(messages));
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _markReadIfNeeded(messages),
+        );
         if (messages.isEmpty) {
           return Center(
             child: Text(
@@ -215,14 +315,19 @@ class _ChatScreenState extends State<ChatScreen> {
           if (prev == null || !isSameDay(prev.createdAt, m.createdAt)) {
             items.add(_DayChip(label: formatDayLabel(m.createdAt, lang)));
           }
-          final groupedWithNext = next != null &&
+          final groupedWithNext =
+              next != null &&
               next.senderId == m.senderId &&
               isSameDay(next.createdAt, m.createdAt);
-          items.add(_Bubble(
-            message: m,
-            fromMe: m.senderId == _me,
-            tight: groupedWithNext,
-          ));
+          items.add(
+            _Bubble(
+              key: ValueKey(m.id),
+              playback: _playback,
+              message: m,
+              fromMe: m.senderId == _me,
+              tight: groupedWithNext,
+            ),
+          );
         }
         // reverse: true keeps the list pinned to the newest message at the
         // bottom, so we feed it newest-first.
@@ -233,69 +338,6 @@ class _ChatScreenState extends State<ChatScreen> {
           itemBuilder: (context, i) => items[items.length - 1 - i],
         );
       },
-    );
-  }
-
-  Widget _buildInput() {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.divider)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _input,
-                  minLines: 1,
-                  maxLines: 4,
-                  maxLength: 2000,
-                  textInputAction: TextInputAction.send,
-                  onSubmitted: (_) => _send(),
-                  decoration: InputDecoration(
-                    counterText: '',
-                    hintText: S.of(context, 'type_a_message'),
-                    filled: true,
-                    fillColor: AppColors.background,
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(26),
-                      borderSide: BorderSide.none,
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(26),
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(26),
-                      borderSide: const BorderSide(color: AppColors.leaf, width: 1.2),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Material(
-                color: AppColors.forest,
-                shape: const CircleBorder(),
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: _send,
-                  child: const SizedBox(
-                    width: 46,
-                    height: 46,
-                    child: Icon(Icons.send_rounded, color: Colors.white, size: 20),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -333,7 +375,14 @@ class _Bubble extends StatelessWidget {
 
   /// True when the next message is from the same sender (smaller gap).
   final bool tight;
-  const _Bubble({required this.message, required this.fromMe, this.tight = false});
+  final VoicePlayback playback;
+  const _Bubble({
+    super.key,
+    required this.playback,
+    required this.message,
+    required this.fromMe,
+    this.tight = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -342,7 +391,9 @@ class _Bubble extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.only(bottom: tight ? 3 : 10),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.74),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.74,
+        ),
         decoration: BoxDecoration(
           color: fromMe ? AppColors.forest : AppColors.surface,
           border: fromMe ? null : Border.all(color: AppColors.divider),
@@ -357,14 +408,22 @@ class _Bubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              message.body,
-              style: TextStyle(
-                color: fromMe ? Colors.white : AppColors.textPrimary,
-                fontSize: 14,
-                height: 1.4,
+            switch (message.type) {
+              'voice' => VoiceContent(
+                message: message,
+                fromMe: fromMe,
+                playback: playback,
               ),
-            ),
+              'document' => DocumentContent(message: message, fromMe: fromMe),
+              _ => Text(
+                message.body,
+                style: TextStyle(
+                  color: fromMe ? Colors.white : AppColors.textPrimary,
+                  fontSize: 14,
+                  height: 1.4,
+                ),
+              ),
+            },
             const SizedBox(height: 3),
             Text(
               formatChatTime(message.createdAt),

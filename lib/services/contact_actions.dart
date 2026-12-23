@@ -7,9 +7,7 @@ import '../l10n/strings.dart';
 import '../models/worker.dart';
 import '../providers/auth_provider.dart';
 import '../screens/dashboard/chat_screen.dart';
-import '../screens/payment/payment_screen.dart';
 import 'app_errors.dart';
-import 'payment_service.dart';
 
 void _toast(BuildContext context, String key) {
   ScaffoldMessenger.of(context)
@@ -17,8 +15,8 @@ void _toast(BuildContext context, String key) {
     ..showSnackBar(SnackBar(content: Text(S.read(context, key))));
 }
 
-/// Messaging or calling a worker needs the one-time ₹149 unlock
-/// (profiles.is_paid). Opens checkout if it isn't paid yet; true once it is.
+/// Payment is enforced once, right after signup (AccessGate), so here we
+/// only guard against messaging yourself.
 Future<bool> _unlockContact(BuildContext context, Worker worker) async {
   final auth = context.read<AuthProvider>();
   if (auth.userId == null) {
@@ -29,7 +27,7 @@ Future<bool> _unlockContact(BuildContext context, Worker worker) async {
     _toast(context, 'cant_message_self');
     return false;
   }
-  return PaymentScreen.ensurePaid(context, PaymentPurpose.contact);
+  return true;
 }
 
 Future<void> callWorker(BuildContext context, Worker worker) async {
@@ -38,8 +36,9 @@ Future<void> callWorker(BuildContext context, Worker worker) async {
   // hands them to paid users.
   final String? phone;
   try {
-    phone = await supabase.rpc('worker_phone', params: {'wid': worker.id})
-        as String?;
+    phone =
+        await supabase.rpc('worker_phone', params: {'wid': worker.id})
+            as String?;
   } catch (e) {
     if (context.mounted) _toast(context, errorKeyFor(e));
     return;

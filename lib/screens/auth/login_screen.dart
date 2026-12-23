@@ -9,6 +9,7 @@ import '../../widgets/field_label.dart';
 import '../../widgets/email_field.dart';
 import '../../widgets/primary_button.dart';
 import '../dashboard/dashboard_screen.dart';
+import '../payment/payment_screen.dart';
 import 'forgot_password_screen.dart';
 import 'signup_screen.dart';
 
@@ -44,13 +45,15 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+        MaterialPageRoute(
+          builder: (_) => const AccessGate(child: DashboardScreen()),
+        ),
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(S.read(context, errorKeyFor(e)))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(S.read(context, errorKeyFor(e)))));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -84,8 +87,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       textInputAction: TextInputAction.done,
                       onFieldSubmitted: (_) => _login(),
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.lock_outline_rounded,
-                            color: AppColors.leaf),
+                        prefixIcon: const Icon(
+                          Icons.lock_outline_rounded,
+                          color: AppColors.leaf,
+                        ),
                         suffixIcon: IconButton(
                           icon: Icon(
                             _obscure
@@ -132,12 +137,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         Text(
                           '${S.of(context, 'no_account')} ',
-                          style: const TextStyle(color: AppColors.textSecondary),
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                         GestureDetector(
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(
-                                builder: (_) => const SignupScreen()),
+                              builder: (_) => const SignupScreen(),
+                            ),
                           ),
                           child: Text(
                             S.of(context, 'sign_up'),

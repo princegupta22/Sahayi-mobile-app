@@ -34,17 +34,19 @@ class _HomeTabState extends State<HomeTab> {
 
   void _searchWorkers() {
     FocusScope.of(context).unfocus();
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => FindWorkerScreen(
-        initialQuery: _service.text.trim(),
-        initialLocation: _city.text.trim(),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => FindWorkerScreen(
+          initialQuery: _service.text.trim(),
+          initialLocation: _city.text.trim(),
+        ),
       ),
-    ));
+    );
   }
 
-  void _openGroup(CategoryGroup g) => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => CategoryScreen(group: g)),
-      );
+  void _openGroup(CategoryGroup g) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => CategoryScreen(group: g)));
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +101,10 @@ class _HomeTabState extends State<HomeTab> {
           const SizedBox(height: 4),
           Text(
             S.of(context, 'find_worker_desc'),
-            style: const TextStyle(fontSize: AppTheme.subheadingSize, color: AppColors.textSecondary),
+            style: const TextStyle(
+              fontSize: AppTheme.subheadingSize,
+              color: AppColors.textSecondary,
+            ),
           ),
           const SizedBox(height: 18),
           TextField(
@@ -129,7 +134,11 @@ class _HomeTabState extends State<HomeTab> {
           const SizedBox(height: 24),
           Text(
             S.of(context, 'all_services'),
-            style: const TextStyle(fontFamily: AppTheme.headingFont, fontWeight: FontWeight.w800, fontSize: AppTheme.headingSize),
+            style: const TextStyle(
+              fontFamily: AppTheme.headingFont,
+              fontWeight: FontWeight.w800,
+              fontSize: AppTheme.headingSize,
+            ),
           ),
           const SizedBox(height: 12),
           _CardList(
@@ -252,7 +261,10 @@ class _CardRow extends StatelessWidget {
                   if (footer != null) ...[
                     const SizedBox(height: 10),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.forest.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(20),

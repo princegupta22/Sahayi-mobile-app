@@ -77,14 +77,16 @@ class _FindWorkerScreenState extends State<FindWorkerScreen> {
       final matchesCategory = _category != null
           ? w.categoryEn == _category
           : widget.group == null || widget.group!.contains(w.categoryEn);
-      final matchesQuery = query.isEmpty ||
+      final matchesQuery =
+          query.isEmpty ||
           w.categoryEn.toLowerCase().contains(query) ||
           w.categoryMl.contains(query) ||
           w.customService.toLowerCase().contains(query) ||
           w.name.toLowerCase().contains(query) ||
           _groupMatches(w.categoryEn, query);
       final city = w.city.toLowerCase();
-      final matchesLocation = location.isEmpty ||
+      final matchesLocation =
+          location.isEmpty ||
           city.contains(location) ||
           w.country.toLowerCase().contains(location);
       return matchesCategory && matchesQuery && matchesLocation;
@@ -94,156 +96,176 @@ class _FindWorkerScreenState extends State<FindWorkerScreen> {
       color: AppColors.leaf,
       onRefresh: directory.load,
       child: CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          sliver: SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.divider),
-                  ),
-                  child: Column(
-                    children: [
-                      _SearchRow(
-                        controller: _searchController,
-                        icon: Icons.search_rounded,
-                        hint: S.of(context, 'search_hint'),
-                        onChanged: () => setState(() {}),
-                      ),
-                      const Divider(height: 1, indent: 14, endIndent: 14),
-                      _SearchRow(
-                        controller: _locationController,
-                        icon: Icons.location_on_outlined,
-                        hint: S.of(context, 'filter_by_location'),
-                        onChanged: () => setState(() {}),
-                      ),
-                    ],
-                  ),
-                ),
-                if (cities.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                SizedBox(
-                  height: 40,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: [
-                      for (final c in cities)
-                        Builder(builder: (context) {
-                          final selected = location == c.toLowerCase();
-                          return _FilterChip(
-                            label: c,
-                            icon: Icons.location_city_rounded,
-                            selected: selected,
-                            onTap: () => _pickCity(c, selected),
-                          );
-                        }),
-                    ],
-                  ),
-                ),
-                ],
-                const SizedBox(height: 16),
-                if (widget.group != null) SizedBox(
-                  height: 40,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: [
-                      _FilterChip(
-                        label: S.read(context, 'all'),
-                        selected: _category == null,
-                        onTap: () => setState(() => _category = null),
-                      ),
-                      ...widget.group!.subs.map(
-                        (c) => _FilterChip(
-                          label: c.label(lang),
-                          icon: c.icon,
-                          selected: _category == c.en,
-                          onTap: () => setState(() => _category = c.en),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: widget.group != null ? 18 : 6),
-                Row(
-                  children: [
-                    Text(
-                      '${filtered.length} ${S.of(context, 'workers_found')}',
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 12.5, fontWeight: FontWeight.w600),
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: AppColors.divider),
                     ),
-                    const Spacer(),
-                    if (_category != null || query.isNotEmpty || location.isNotEmpty)
-                      GestureDetector(
-                        onTap: () => setState(() {
-                          _category = null;
-                          _searchController.clear();
-                          _locationController.clear();
-                        }),
-                        child: Text(
-                          S.of(context, 'clear_filters'),
-                          style: const TextStyle(color: AppColors.leaf, fontSize: 12.5, fontWeight: FontWeight.w700),
+                    child: Column(
+                      children: [
+                        _SearchRow(
+                          controller: _searchController,
+                          icon: Icons.search_rounded,
+                          hint: S.of(context, 'search_hint'),
+                          onChanged: () => setState(() {}),
+                        ),
+                        const Divider(height: 1, indent: 14, endIndent: 14),
+                        _SearchRow(
+                          controller: _locationController,
+                          icon: Icons.location_on_outlined,
+                          hint: S.of(context, 'filter_by_location'),
+                          onChanged: () => setState(() {}),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (cities.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 40,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          for (final c in cities)
+                            Builder(
+                              builder: (context) {
+                                final selected = location == c.toLowerCase();
+                                return _FilterChip(
+                                  label: c,
+                                  icon: Icons.location_city_rounded,
+                                  selected: selected,
+                                  onTap: () => _pickCity(c, selected),
+                                );
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  if (widget.group != null)
+                    SizedBox(
+                      height: 40,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          _FilterChip(
+                            label: S.read(context, 'all'),
+                            selected: _category == null,
+                            onTap: () => setState(() => _category = null),
+                          ),
+                          ...widget.group!.subs.map(
+                            (c) => _FilterChip(
+                              label: c.label(lang),
+                              icon: c.icon,
+                              selected: _category == c.en,
+                              onTap: () => setState(() => _category = c.en),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  SizedBox(height: widget.group != null ? 18 : 6),
+                  Row(
+                    children: [
+                      Text(
+                        '${filtered.length} ${S.of(context, 'workers_found')}',
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-              ],
-            ),
-          ),
-        ),
-        if (directory.loading && allWorkers.isEmpty)
-          const SliverFillRemaining(
-            hasScrollBody: false,
-            child: Center(child: CircularProgressIndicator(color: AppColors.leaf)),
-          )
-        else if (directory.error != null && allWorkers.isEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: _EmptyState(
-              icon: Icons.wifi_off_rounded,
-              title: S.of(context, errorKeyFor(directory.error!)),
-              action: TextButton(
-                onPressed: directory.load,
-                child: Text(S.of(context, 'retry')),
+                      const Spacer(),
+                      if (_category != null ||
+                          query.isNotEmpty ||
+                          location.isNotEmpty)
+                        GestureDetector(
+                          onTap: () => setState(() {
+                            _category = null;
+                            _searchController.clear();
+                            _locationController.clear();
+                          }),
+                          child: Text(
+                            S.of(context, 'clear_filters'),
+                            style: const TextStyle(
+                              color: AppColors.leaf,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                ],
               ),
             ),
-          )
-        else if (allWorkers.isEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: _EmptyState(
-              icon: Icons.groups_outlined,
-              title: S.of(context, 'no_workers_yet'),
-            ),
-          )
-        else if (filtered.isEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: _EmptyState(
-              icon: Icons.search_off_rounded,
-              title: S.of(context, 'no_workers_found'),
-              subtitle: S.of(context, 'try_different_search'),
-            ),
-          )
-        else
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-            sliver: SliverList.separated(
-              itemCount: filtered.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 16),
-              itemBuilder: (context, i) => _WorkerCard(worker: filtered[i], lang: lang),
-            ),
           ),
-      ],
-    ));
+          if (directory.loading && allWorkers.isEmpty)
+            const SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(
+                child: CircularProgressIndicator(color: AppColors.leaf),
+              ),
+            )
+          else if (directory.error != null && allWorkers.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: _EmptyState(
+                icon: Icons.wifi_off_rounded,
+                title: S.of(context, errorKeyFor(directory.error!)),
+                action: TextButton(
+                  onPressed: directory.load,
+                  child: Text(S.of(context, 'retry')),
+                ),
+              ),
+            )
+          else if (allWorkers.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: _EmptyState(
+                icon: Icons.groups_outlined,
+                title: S.of(context, 'no_workers_yet'),
+              ),
+            )
+          else if (filtered.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: _EmptyState(
+                icon: Icons.search_off_rounded,
+                title: S.of(context, 'no_workers_found'),
+                subtitle: S.of(context, 'try_different_search'),
+              ),
+            )
+          else
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+              sliver: SliverList.separated(
+                itemCount: filtered.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 16),
+                itemBuilder: (context, i) =>
+                    _WorkerCard(worker: filtered[i], lang: lang),
+              ),
+            ),
+        ],
+      ),
+    );
 
-    final selected = _category == null ? null : WorkCategory.byEnglish(_category!);
-    final title = selected?.label(lang) ??
+    final selected = _category == null
+        ? null
+        : WorkCategory.byEnglish(_category!);
+    final title =
+        selected?.label(lang) ??
         widget.group?.label(lang) ??
         S.of(context, 'find_worker_title');
 
@@ -280,13 +302,19 @@ class _FilterChip extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? AppColors.forest : AppColors.surface,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: selected ? AppColors.forest : AppColors.divider),
+            border: Border.all(
+              color: selected ? AppColors.forest : AppColors.divider,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 15, color: selected ? Colors.white : AppColors.textSecondary),
+                Icon(
+                  icon,
+                  size: 15,
+                  color: selected ? Colors.white : AppColors.textSecondary,
+                ),
                 const SizedBox(width: 6),
               ],
               Text(
@@ -395,8 +423,11 @@ class _WorkerCard extends StatelessWidget {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          const Icon(Icons.location_on_outlined,
-                              size: 14, color: AppColors.textSecondary),
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 14,
+                            color: AppColors.textSecondary,
+                          ),
                           const SizedBox(width: 3),
                           Expanded(
                             child: Text(
@@ -416,8 +447,10 @@ class _WorkerCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFF3E0),
                     borderRadius: BorderRadius.circular(10),
@@ -425,10 +458,7 @@ class _WorkerCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                          Icons.star_rounded,
-                          size: 15,
-                          color: AppColors.roof),
+                      Icon(Icons.star_rounded, size: 15, color: AppColors.roof),
                       const SizedBox(width: 3),
                       Text(
                         worker.hasRating
@@ -455,8 +485,11 @@ class _WorkerCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.workspace_premium_outlined,
-                      size: 17, color: AppColors.leaf),
+                  const Icon(
+                    Icons.workspace_premium_outlined,
+                    size: 17,
+                    color: AppColors.leaf,
+                  ),
                   const SizedBox(width: 8),
                   Text(
                     '${worker.experienceYears} ${S.of(context, 'years_exp')}',
@@ -509,28 +542,30 @@ class WorkPhotoStrip extends StatelessWidget {
               initialIndex: i,
             ),
             child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.network(
-              worker.workPhotoUrls[i],
-              width: tileSize,
-              height: tileSize,
-              fit: BoxFit.cover,
-              errorBuilder: (_, e, st) => Container(
+              borderRadius: BorderRadius.circular(14),
+              child: Image.network(
+                worker.workPhotoUrls[i],
                 width: tileSize,
                 height: tileSize,
-                color: AppColors.divider,
-                child: const Icon(Icons.broken_image_outlined,
-                    color: AppColors.textSecondary),
+                fit: BoxFit.cover,
+                errorBuilder: (_, e, st) => Container(
+                  width: tileSize,
+                  height: tileSize,
+                  color: AppColors.divider,
+                  child: const Icon(
+                    Icons.broken_image_outlined,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                loadingBuilder: (_, child, progress) => progress == null
+                    ? child
+                    : Container(
+                        width: tileSize,
+                        height: tileSize,
+                        color: AppColors.divider.withValues(alpha: 0.5),
+                      ),
               ),
-              loadingBuilder: (_, child, progress) => progress == null
-                  ? child
-                  : Container(
-                      width: tileSize,
-                      height: tileSize,
-                      color: AppColors.divider.withValues(alpha: 0.5),
-                    ),
             ),
-          ),
           ),
         ),
       );
@@ -543,7 +578,8 @@ class WorkPhotoStrip extends StatelessWidget {
     ];
     return Row(
       children: List.generate(3, (i) {
-        final colors = gradients[(worker.avatarColorSeed + i) % gradients.length];
+        final colors =
+            gradients[(worker.avatarColorSeed + i) % gradients.length];
         return Padding(
           padding: EdgeInsets.only(right: i == 2 ? 0 : 8),
           child: Container(
@@ -554,11 +590,18 @@ class WorkPhotoStrip extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [colors[0].withValues(alpha: 0.16), colors[1].withValues(alpha: 0.16)],
+                colors: [
+                  colors[0].withValues(alpha: 0.16),
+                  colors[1].withValues(alpha: 0.16),
+                ],
               ),
             ),
             alignment: Alignment.center,
-            child: Icon(Icons.image_outlined, color: colors[1], size: tileSize * 0.34),
+            child: Icon(
+              Icons.image_outlined,
+              color: colors[1],
+              size: tileSize * 0.34,
+            ),
           ),
         );
       }),
@@ -598,7 +641,10 @@ class _EmptyState extends StatelessWidget {
               Text(
                 subtitle!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: AppTheme.subheadingSize),
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: AppTheme.subheadingSize,
+                ),
               ),
             ],
             if (action != null) action!,

@@ -18,11 +18,14 @@ class SetupRequiredScreen extends StatelessWidget {
             children: [
               Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.roof),
               SizedBox(height: 18),
-              Text('Connect Supabase',
-                  style: TextStyle(
-                      fontFamily: AppTheme.headingFont,
-                      fontSize: AppTheme.headingSize,
-                      fontWeight: FontWeight.w800)),
+              Text(
+                'Connect Supabase',
+                style: TextStyle(
+                  fontFamily: AppTheme.headingFont,
+                  fontSize: AppTheme.headingSize,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               SizedBox(height: 12),
               Text(
                 '1. Run supabase/schema.sql in the Supabase SQL editor.\n'

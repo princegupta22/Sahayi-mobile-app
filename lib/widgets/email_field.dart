@@ -26,7 +26,10 @@ class EmailField extends StatelessWidget {
       enableSuggestions: false,
       inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
       decoration: InputDecoration(
-        prefixIcon: const Icon(Icons.mail_outline_rounded, color: AppColors.leaf),
+        prefixIcon: const Icon(
+          Icons.mail_outline_rounded,
+          color: AppColors.leaf,
+        ),
         hintText: S.of(context, 'email_hint'),
       ),
       validator: (v) => (v == null || !_emailRe.hasMatch(v.trim()))

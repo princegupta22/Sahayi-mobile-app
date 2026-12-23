@@ -33,7 +33,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     const tabs = [HomeTab(), MessagesTab(), ProfileScreen()];
 
     return Scaffold(
-      body: SafeArea(child: IndexedStack(index: _index, children: tabs)),
+      body: SafeArea(
+        child: IndexedStack(index: _index, children: tabs),
+      ),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           border: Border(top: BorderSide(color: AppColors.divider)),
@@ -49,8 +51,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             NavigationDestination(
               icon: Badge(
-                isLabelVisible: context.watch<ConversationsProvider>().unreadTotal > 0,
-                label: Text('${context.watch<ConversationsProvider>().unreadTotal}'),
+                isLabelVisible:
+                    context.watch<ConversationsProvider>().unreadTotal > 0,
+                label: Text(
+                  '${context.watch<ConversationsProvider>().unreadTotal}',
+                ),
                 child: const Icon(Icons.chat_bubble_outline_rounded),
               ),
               selectedIcon: const Icon(Icons.chat_bubble_rounded),

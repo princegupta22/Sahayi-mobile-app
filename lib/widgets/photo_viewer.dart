@@ -19,18 +19,20 @@ class PhotoViewer extends StatefulWidget {
     String? heroTag,
   }) {
     if (urls.isEmpty) return Future.value();
-    return Navigator.of(context).push(PageRouteBuilder(
-      opaque: false,
-      barrierColor: Colors.black,
-      transitionDuration: const Duration(milliseconds: 220),
-      pageBuilder: (_, _, _) => PhotoViewer(
-        urls: urls,
-        initialIndex: initialIndex,
-        heroTag: heroTag,
+    return Navigator.of(context).push(
+      PageRouteBuilder(
+        opaque: false,
+        barrierColor: Colors.black,
+        transitionDuration: const Duration(milliseconds: 220),
+        pageBuilder: (_, _, _) => PhotoViewer(
+          urls: urls,
+          initialIndex: initialIndex,
+          heroTag: heroTag,
+        ),
+        transitionsBuilder: (_, anim, _, child) =>
+            FadeTransition(opacity: anim, child: child),
       ),
-      transitionsBuilder: (_, anim, _, child) =>
-          FadeTransition(opacity: anim, child: child),
-    ));
+    );
   }
 
   @override
@@ -75,7 +77,9 @@ class _PhotoViewerState extends State<PhotoViewer> {
                     loadingBuilder: (_, child, progress) => progress == null
                         ? child
                         : const Center(
-                            child: CircularProgressIndicator(color: Colors.white),
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
                           ),
                     errorBuilder: (_, _, _) => const Icon(
                       Icons.broken_image_outlined,
@@ -107,7 +111,10 @@ class _PhotoViewerState extends State<PhotoViewer> {
                   const Spacer(),
                   if (widget.urls.length > 1)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white24,
                         borderRadius: BorderRadius.circular(16),

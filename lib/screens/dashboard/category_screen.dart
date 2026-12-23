@@ -32,7 +32,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
     final g = widget.group;
     final q = _search.text.trim().toLowerCase();
     final subs = g.subs
-        .where((s) => q.isEmpty || s.en.toLowerCase().contains(q) || s.ml.contains(q))
+        .where(
+          (s) =>
+              q.isEmpty || s.en.toLowerCase().contains(q) || s.ml.contains(q),
+        )
         .toList();
     final total = g.subs.fold<int>(0, (a, s) => a + (counts[s.en] ?? 0));
 
@@ -57,9 +60,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   const SizedBox(height: 16),
                   InkWell(
                     borderRadius: BorderRadius.circular(18),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => FindWorkerScreen(group: g),
-                    )),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => FindWorkerScreen(group: g),
+                      ),
+                    ),
                     child: Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -86,13 +91,19 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                 ),
                                 Text(
                                   _countLabel(context, total),
-                                  style: const TextStyle(color: Colors.white70, fontSize: 12.5),
+                                  style: const TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 12.5,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.arrow_forward_ios_rounded,
-                              color: Colors.white, size: 16),
+                          const Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            color: Colors.white,
+                            size: 16,
+                          ),
                         ],
                       ),
                     ),
@@ -101,9 +112,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   Text(
                     S.of(context, 'choose_service'),
                     style: const TextStyle(
-                        fontFamily: AppTheme.headingFont,
-                        fontWeight: FontWeight.w800,
-                        fontSize: AppTheme.headingSize),
+                      fontFamily: AppTheme.headingFont,
+                      fontWeight: FontWeight.w800,
+                      fontSize: AppTheme.headingSize,
+                    ),
                   ),
                   const SizedBox(height: 12),
                 ],
@@ -131,12 +143,14 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   color: g.color,
                   count: counts[subs[i].en] ?? 0,
                   lang: lang,
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => FindWorkerScreen(
-                      group: g,
-                      initialCategory: subs[i].en,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => FindWorkerScreen(
+                        group: g,
+                        initialCategory: subs[i].en,
+                      ),
                     ),
-                  )),
+                  ),
                 ),
               ),
             ),
@@ -192,7 +206,11 @@ class _SubTile extends StatelessWidget {
               sub.label(lang),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, height: 1.2),
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 13.5,
+                height: 1.2,
+              ),
             ),
             const SizedBox(height: 4),
             Text(

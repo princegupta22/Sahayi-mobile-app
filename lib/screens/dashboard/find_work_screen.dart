@@ -9,11 +9,9 @@ import '../../l10n/strings.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/worker_directory.dart';
 import '../../services/app_errors.dart';
-import '../../services/payment_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/primary_button.dart';
-import '../payment/payment_screen.dart';
 
 class FindWorkScreen extends StatefulWidget {
   const FindWorkScreen({super.key});
@@ -127,12 +125,6 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
     if (_category == null) return _toast('required_field');
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
-    // A new worker profile needs the one-time listing fee; edits are free.
-    if (!_isEdit &&
-        (!await PaymentScreen.ensurePaid(context, PaymentPurpose.listing) ||
-            !mounted)) {
-      return;
-    }
 
     setState(() => _submitting = true);
     try {
@@ -145,8 +137,9 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
         experienceYears: int.parse(_experienceController.text.trim()),
         about: _aboutController.text.trim(),
         phone: _phoneController.text.trim(),
-        customService:
-            _category!.isOther ? _customServiceController.text.trim() : '',
+        customService: _category!.isOther
+            ? _customServiceController.text.trim()
+            : '',
         newProfilePhoto: _newProfilePhoto,
         workPhotos: _workPhotos,
       );
@@ -154,7 +147,9 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: AppColors.forest,
-          content: Text(S.read(context, _isEdit ? 'listing_updated' : 'listing_success')),
+          content: Text(
+            S.read(context, _isEdit ? 'listing_updated' : 'listing_success'),
+          ),
         ),
       );
       Navigator.of(context).pop();
@@ -168,7 +163,8 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
 
   ImageProvider? get _profileImage {
     final f = _newProfilePhoto;
-    if (f != null) return kIsWeb ? NetworkImage(f.path) : FileImage(File(f.path));
+    if (f != null)
+      return kIsWeb ? NetworkImage(f.path) : FileImage(File(f.path));
     final url = _existingProfileUrl;
     return (url == null || url.isEmpty) ? null : NetworkImage(url);
   }
@@ -176,8 +172,18 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
   Widget _workPhotoTile(ListingPhoto p) {
     final image = p.file != null
         ? (kIsWeb
-            ? Image.network(p.file!.path, width: 78, height: 78, fit: BoxFit.cover)
-            : Image.file(File(p.file!.path), width: 78, height: 78, fit: BoxFit.cover))
+              ? Image.network(
+                  p.file!.path,
+                  width: 78,
+                  height: 78,
+                  fit: BoxFit.cover,
+                )
+              : Image.file(
+                  File(p.file!.path),
+                  width: 78,
+                  height: 78,
+                  fit: BoxFit.cover,
+                ))
         : Image.network(p.url!, width: 78, height: 78, fit: BoxFit.cover);
     return Padding(
       padding: const EdgeInsets.only(right: 10),
@@ -192,7 +198,10 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
               onTap: () => setState(() => _workPhotos.remove(p)),
               child: Container(
                 padding: const EdgeInsets.all(3),
-                decoration: const BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
+                decoration: const BoxDecoration(
+                  color: AppColors.danger,
+                  shape: BoxShape.circle,
+                ),
                 child: const Icon(Icons.close, size: 14, color: Colors.white),
               ),
             ),
@@ -207,7 +216,9 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
     final lang = context.watch<LanguageProvider>().language;
 
     return Scaffold(
-      appBar: AppBar(title: Text(S.of(context, _isEdit ? 'edit_listing' : 'create_listing'))),
+      appBar: AppBar(
+        title: Text(S.of(context, _isEdit ? 'edit_listing' : 'create_listing')),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         child: Form(
@@ -217,7 +228,11 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
             children: [
               Text(
                 S.of(context, 'add_your_details'),
-                style: const TextStyle(fontFamily: AppTheme.headingFont, fontSize: AppTheme.headingSize, fontWeight: FontWeight.w800),
+                style: const TextStyle(
+                  fontFamily: AppTheme.headingFont,
+                  fontSize: AppTheme.headingSize,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 22),
               Center(
@@ -232,12 +247,19 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
                           shape: BoxShape.circle,
                           color: AppColors.divider.withValues(alpha: 0.4),
                           image: _profileImage != null
-                              ? DecorationImage(image: _profileImage!, fit: BoxFit.cover)
+                              ? DecorationImage(
+                                  image: _profileImage!,
+                                  fit: BoxFit.cover,
+                                )
                               : null,
                           border: Border.all(color: AppColors.leaf, width: 1.6),
                         ),
                         child: _profileImage == null
-                            ? const Icon(Icons.add_a_photo_outlined, color: AppColors.leaf, size: 30)
+                            ? const Icon(
+                                Icons.add_a_photo_outlined,
+                                color: AppColors.leaf,
+                                size: 30,
+                              )
                             : null,
                       ),
                       Positioned(
@@ -249,7 +271,11 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
                             color: AppColors.leaf,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.edit, color: Colors.white, size: 14),
+                          child: const Icon(
+                            Icons.edit,
+                            color: Colors.white,
+                            size: 14,
+                          ),
                         ),
                       ),
                     ],
@@ -260,7 +286,10 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
               Center(
                 child: Text(
                   S.of(context, 'tap_to_upload'),
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
                 ),
               ),
               const SizedBox(height: 26),
@@ -268,8 +297,12 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
               const SizedBox(height: 8),
               TextFormField(
                 controller: _nameController,
-                decoration: const InputDecoration(prefixIcon: Icon(Icons.person_outline)),
-                validator: (v) => (v == null || v.trim().isEmpty) ? S.read(context, 'required_field') : null,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.person_outline),
+                ),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? S.read(context, 'required_field')
+                    : null,
               ),
               const SizedBox(height: 20),
               _Label(S.of(context, 'work_category')),
@@ -306,8 +339,12 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(2),
                 ],
-                decoration: const InputDecoration(prefixIcon: Icon(Icons.timeline_outlined)),
-                validator: (v) => (v == null || v.trim().isEmpty) ? S.read(context, 'required_field') : null,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.timeline_outlined),
+                ),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? S.read(context, 'required_field')
+                    : null,
               ),
               const SizedBox(height: 20),
               _Label(S.of(context, 'about_you')),
@@ -316,7 +353,9 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
                 controller: _aboutController,
                 maxLines: 3,
                 maxLength: 500,
-                decoration: InputDecoration(hintText: S.of(context, 'about_hint')),
+                decoration: InputDecoration(
+                  hintText: S.of(context, 'about_hint'),
+                ),
               ),
               const SizedBox(height: 20),
               _Label(S.of(context, 'phone_optional')),
@@ -347,8 +386,12 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
                         const SizedBox(height: 8),
                         TextFormField(
                           controller: _cityController,
-                          decoration: const InputDecoration(prefixIcon: Icon(Icons.location_city_outlined)),
-                          validator: (v) => (v == null || v.trim().isEmpty) ? S.read(context, 'required_field') : null,
+                          decoration: const InputDecoration(
+                            prefixIcon: Icon(Icons.location_city_outlined),
+                          ),
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? S.read(context, 'required_field')
+                              : null,
                         ),
                       ],
                     ),
@@ -362,8 +405,12 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
                         const SizedBox(height: 8),
                         TextFormField(
                           controller: _countryController,
-                          decoration: const InputDecoration(prefixIcon: Icon(Icons.public_outlined)),
-                          validator: (v) => (v == null || v.trim().isEmpty) ? S.read(context, 'required_field') : null,
+                          decoration: const InputDecoration(
+                            prefixIcon: Icon(Icons.public_outlined),
+                          ),
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? S.read(context, 'required_field')
+                              : null,
                         ),
                       ],
                     ),
@@ -384,17 +431,26 @@ class _FindWorkScreenState extends State<FindWorkScreen> {
                         height: 78,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: AppColors.divider, width: 1.4),
+                          border: Border.all(
+                            color: AppColors.divider,
+                            width: 1.4,
+                          ),
                           color: AppColors.surface,
                         ),
-                        child: const Icon(Icons.add_photo_alternate_outlined, color: AppColors.leaf),
+                        child: const Icon(
+                          Icons.add_photo_alternate_outlined,
+                          color: AppColors.leaf,
+                        ),
                       ),
                     ),
                 ],
               ),
               const SizedBox(height: 34),
               PrimaryButton(
-                label: S.of(context, _isEdit ? 'update_listing' : 'submit_listing'),
+                label: S.of(
+                  context,
+                  _isEdit ? 'update_listing' : 'submit_listing',
+                ),
                 loading: _submitting,
                 onPressed: _submit,
               ),
@@ -412,7 +468,10 @@ class _Label extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(text, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5));
+    return Text(
+      text,
+      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+    );
   }
 }
 
@@ -489,7 +548,9 @@ class _CategorySearchSheetState extends State<_CategorySearchSheet> {
     }).toList();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.85,
         child: Column(
@@ -547,7 +608,9 @@ class _CategorySearchSheetState extends State<_CategorySearchSheet> {
                           ),
                           subtitle: Text(
                             g?.label(lang) ?? '',
-                            style: const TextStyle(color: AppColors.textPrimary),
+                            style: const TextStyle(
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                         );
                       },

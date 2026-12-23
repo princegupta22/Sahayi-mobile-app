@@ -23,7 +23,9 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final myListing = context.watch<WorkerDirectory>().myListing;
     final auth = context.watch<AuthProvider>();
-    final displayName = auth.name.isEmpty ? S.of(context, 'sahayi_member') : auth.name;
+    final displayName = auth.name.isEmpty
+        ? S.of(context, 'sahayi_member')
+        : auth.name;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
@@ -32,7 +34,11 @@ class ProfileScreen extends StatelessWidget {
         children: [
           Text(
             S.of(context, 'my_profile'),
-            style: const TextStyle(fontFamily: AppTheme.headingFont, fontSize: AppTheme.headingSize, fontWeight: FontWeight.w800),
+            style: const TextStyle(
+              fontFamily: AppTheme.headingFont,
+              fontSize: AppTheme.headingSize,
+              fontWeight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 22),
           Container(
@@ -46,29 +52,67 @@ class ProfileScreen extends StatelessWidget {
                 Container(
                   width: 58,
                   height: 58,
-                  decoration: const BoxDecoration(color: Colors.white24, shape: BoxShape.circle),
-                  child: const Icon(Icons.person, color: Colors.white, size: 30),
+                  decoration: const BoxDecoration(
+                    color: Colors.white24,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.person,
+                    color: Colors.white,
+                    size: 30,
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(displayName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
+                      Text(
+                        displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                      ),
                       const SizedBox(height: 3),
-                      Text(auth.email.isEmpty ? S.of(context, 'sahayi_member') : auth.email, style: const TextStyle(color: Colors.white70, fontSize: 12.5, letterSpacing: 0.5)),
+                      Text(
+                        auth.email.isEmpty
+                            ? S.of(context, 'sahayi_member')
+                            : auth.email,
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12.5,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(10)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white24,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(Icons.verified, color: Colors.white, size: 14),
                       const SizedBox(width: 4),
-                      Text(S.of(context, 'verified'), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
+                      Text(
+                        S.of(context, 'verified'),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -76,7 +120,14 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28),
-          Text(S.of(context, 'my_listing'), style: const TextStyle(fontFamily: AppTheme.headingFont, fontWeight: FontWeight.w800, fontSize: AppTheme.headingSize)),
+          Text(
+            S.of(context, 'my_listing'),
+            style: const TextStyle(
+              fontFamily: AppTheme.headingFont,
+              fontWeight: FontWeight.w800,
+              fontSize: AppTheme.headingSize,
+            ),
+          ),
           const SizedBox(height: 12),
           if (myListing == null)
             Container(
@@ -88,12 +139,19 @@ class ProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const Icon(Icons.work_off_outlined, color: AppColors.textSecondary, size: 30),
+                  const Icon(
+                    Icons.work_off_outlined,
+                    color: AppColors.textSecondary,
+                    size: 30,
+                  ),
                   const SizedBox(height: 10),
                   Text(
                     S.of(context, 'no_listing_yet'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 12.5),
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 12.5,
+                    ),
                   ),
                   const SizedBox(height: 14),
                   PrimaryButton(
@@ -109,7 +167,9 @@ class ProfileScreen extends StatelessWidget {
             InkWell(
               borderRadius: BorderRadius.circular(18),
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => WorkerDetailScreen(worker: myListing)),
+                MaterialPageRoute(
+                  builder: (_) => WorkerDetailScreen(worker: myListing),
+                ),
               ),
               child: Container(
                 padding: const EdgeInsets.all(14),
@@ -126,17 +186,37 @@ class ProfileScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(myListing.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
+                          Text(
+                            myListing.name,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14.5,
+                            ),
+                          ),
                           const SizedBox(height: 3),
-                          Text(myListing.serviceLabel(context.watch<LanguageProvider>().language), style: const TextStyle(color: AppColors.leaf, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                          Text(
+                            myListing.serviceLabel(
+                              context.watch<LanguageProvider>().language,
+                            ),
+                            style: const TextStyle(
+                              color: AppColors.leaf,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     IconButton(
                       tooltip: S.of(context, 'edit_listing'),
-                      icon: const Icon(Icons.edit_outlined, color: AppColors.forest),
+                      icon: const Icon(
+                        Icons.edit_outlined,
+                        color: AppColors.forest,
+                      ),
                       onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const FindWorkScreen()),
+                        MaterialPageRoute(
+                          builder: (_) => const FindWorkScreen(),
+                        ),
                       ),
                     ),
                   ],
@@ -153,7 +233,14 @@ class ProfileScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 28),
-          Text(S.of(context, 'settings'), style: const TextStyle(fontFamily: AppTheme.headingFont, fontWeight: FontWeight.w800, fontSize: AppTheme.headingSize)),
+          Text(
+            S.of(context, 'settings'),
+            style: const TextStyle(
+              fontFamily: AppTheme.headingFont,
+              fontWeight: FontWeight.w800,
+              fontSize: AppTheme.headingSize,
+            ),
+          ),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -169,7 +256,13 @@ class ProfileScreen extends StatelessWidget {
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.language, color: AppColors.leaf),
-                    title: Text(S.of(context, 'language'), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
+                    title: Text(
+                      S.of(context, 'language'),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13.5,
+                      ),
+                    ),
                     trailing: const LanguageToggle(),
                   ),
                   const Divider(height: 1),
@@ -178,7 +271,11 @@ class ProfileScreen extends StatelessWidget {
                     leading: const Icon(Icons.logout, color: AppColors.danger),
                     title: Text(
                       S.of(context, 'logout'),
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5, color: AppColors.danger),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13.5,
+                        color: AppColors.danger,
+                      ),
                     ),
                     onTap: () async {
                       final nav = Navigator.of(context);
@@ -196,10 +293,17 @@ class ProfileScreen extends StatelessWidget {
                   const Divider(height: 1),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.delete_forever_outlined, color: AppColors.danger),
+                    leading: const Icon(
+                      Icons.delete_forever_outlined,
+                      color: AppColors.danger,
+                    ),
                     title: Text(
                       S.of(context, 'delete_account'),
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5, color: AppColors.danger),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13.5,
+                        color: AppColors.danger,
+                      ),
                     ),
                     onTap: () => _deleteAccount(context),
                   ),
@@ -264,9 +368,13 @@ Future<void> _deleteAccount(BuildContext context) async {
     nav.pop(); // spinner
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(errorKeyFor(e) == 'err_network' ? networkMsg : failedMsg),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            errorKeyFor(e) == 'err_network' ? networkMsg : failedMsg,
+          ),
+        ),
+      );
     return;
   }
 
@@ -341,13 +449,25 @@ class _AvailabilitySwitchState extends State<_AvailabilitySwitch> {
               children: [
                 Row(
                   children: [
-                    Text(S.of(context, 'availability'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+                    Text(
+                      S.of(context, 'availability'),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13.5,
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     AvailabilityTag(available: _value),
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(S.of(context, 'availability_hint'), style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                Text(
+                  S.of(context, 'availability_hint'),
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
               ],
             ),
           ),
@@ -362,14 +482,16 @@ class _AvailabilitySwitchState extends State<_AvailabilitySwitch> {
   }
 }
 
-
 /// "Who can see the number" (Only me / Public) and "Get messages"
 /// (Disable / Enable). Customers only see the Call / Message buttons the
 /// worker has turned on.
 class _ContactOptions extends StatefulWidget {
   final bool phonePublic;
   final bool allowMessages;
-  const _ContactOptions({required this.phonePublic, required this.allowMessages});
+  const _ContactOptions({
+    required this.phonePublic,
+    required this.allowMessages,
+  });
 
   @override
   State<_ContactOptions> createState() => _ContactOptionsState();
@@ -401,9 +523,10 @@ class _ContactOptionsState extends State<_ContactOptions> {
     final messenger = ScaffoldMessenger.of(context);
     String key;
     try {
-      await context
-          .read<WorkerDirectory>()
-          .setContactPrefs(phonePublic: phonePublic, allowMessages: allowMessages);
+      await context.read<WorkerDirectory>().setContactPrefs(
+        phonePublic: phonePublic,
+        allowMessages: allowMessages,
+      );
       key = phonePublic != null
           ? (phonePublic ? 'phone_now_public' : 'phone_now_private')
           : (allowMessages! ? 'messages_now_on' : 'messages_now_off');
@@ -437,9 +560,18 @@ class _ContactOptionsState extends State<_ContactOptions> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(S.of(context, 'contact_options'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+          Text(
+            S.of(context, 'contact_options'),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+          ),
           const SizedBox(height: 2),
-          Text(S.of(context, 'contact_options_hint'), style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+          Text(
+            S.of(context, 'contact_options_hint'),
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 12,
+            ),
+          ),
           const SizedBox(height: 14),
           _OptionRow(
             icon: Icons.call_outlined,
@@ -491,13 +623,22 @@ class _OptionRow extends StatelessWidget {
       children: [
         Icon(icon, size: 19, color: AppColors.leaf),
         const SizedBox(width: 10),
-        Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13))),
+        Expanded(
+          child: Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+          ),
+        ),
         const SizedBox(width: 8),
         SegmentedButton<bool>(
           showSelectedIcon: false,
           style: SegmentedButton.styleFrom(
             visualDensity: VisualDensity.compact,
-            textStyle: const TextStyle(fontFamily: AppTheme.bodyFont, fontSize: 12, fontWeight: FontWeight.w700),
+            textStyle: const TextStyle(
+              fontFamily: AppTheme.bodyFont,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
             selectedBackgroundColor: AppColors.leaf,
             selectedForegroundColor: Colors.white,
           ),

@@ -7,25 +7,23 @@ import '../config/supabase_config.dart';
 
 enum PaymentOutcome { success, cancelled, pending }
 
-/// The one-time purchases, each with its own flag on profiles. Prices are
-/// display only; set the real price on the product in Google Play Console.
+/// The single one-time purchase (₹149) that unlocks the whole app: worker
+/// listing, calling and messaging. Price is display only; set the real price
+/// on the product in Google Play Console.
 enum PaymentPurpose {
-  /// Messaging and calling workers.
-  contact('is_paid', 'contact_unlock', '₹149'),
-
-  /// Publishing your own worker profile.
-  listing('is_worker_paid', 'worker_listing', '₹149');
+  access('is_paid', ['contact_unlock', 'worker_listing'], '₹149');
 
   final String column;
 
-  /// Product id in Google Play Console (In-app products → one-time product).
-  /// Must match PURPOSES in supabase/functions/_shared/common.ts.
-  final String productId;
+  /// Product ids in Google Play Console (In-app products → one-time product).
+  /// The first one that exists and is Active is used. Must match PURPOSES in
+  /// supabase/functions/_shared/common.ts.
+  final List<String> productIds;
   final String price;
-  const PaymentPurpose(this.column, this.productId, this.price);
+  const PaymentPurpose(this.column, this.productIds, this.price);
 
   static PaymentPurpose? byProductId(String id) =>
-      values.where((p) => p.productId == id).firstOrNull;
+      values.where((p) => p.productIds.contains(id)).firstOrNull;
 }
 
 /// Google Play Billing for a [PaymentPurpose] (Android only; there is no
@@ -47,9 +45,13 @@ class PaymentService {
     final iap = InAppPurchase.instance;
     if (!await iap.isAvailable()) throw StateError('billing_unavailable');
 
-    final found = await iap.queryProductDetails({purpose.productId});
+    final found = await iap.queryProductDetails(purpose.productIds.toSet());
     if (found.productDetails.isEmpty) throw StateError('product_not_found');
-    final product = found.productDetails.first;
+    // Prefer the order listed in productIds.
+    final product = purpose.productIds
+        .map((id) => found.productDetails.where((d) => d.id == id).firstOrNull)
+        .nonNulls
+        .first;
 
     final done = Completer<PaymentOutcome>();
     var claimedLeftover = false; // an earlier purchase we are finishing now
@@ -102,7 +104,8 @@ class PaymentService {
           productDetails: product,
           applicationUserName: userId,
         ),
-        autoConsume: false, // consumed by the server after it unlocks the account
+        autoConsume:
+            false, // consumed by the server after it unlocks the account
       );
       if (!started) {
         // Usually "already owned": a purchase from an earlier attempt was

@@ -55,7 +55,12 @@ class _Initials extends StatelessWidget {
     final trimmed = name.trim();
     final initials = trimmed.isEmpty
         ? '?'
-        : trimmed.split(RegExp(r'\s+')).take(2).map((e) => e[0]).join().toUpperCase();
+        : trimmed
+              .split(RegExp(r'\s+'))
+              .take(2)
+              .map((e) => e[0])
+              .join()
+              .toUpperCase();
     return Container(
       width: size,
       height: size,

@@ -1,26 +1,18 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-/** One-time purchases (Google Play Billing, Android only).
- *  Each one is a "one-time product" in Play Console and unlocks a flag on
- *  profiles. Keep productId in sync with lib/services/payment_service.dart. */
+/** The single one-time purchase (Google Play Billing, Android only): ₹149
+ *  unlocks the whole app (worker listing, contacts, messages). It is one
+ *  "one-time product" in Play Console. Keep productId in sync with
+ *  lib/services/payment_service.dart. */
 export const PURPOSES = {
   contact: {
-    productId: "contact_unlock",
+    productIds: ["contact_unlock", "worker_listing"], // either Play product works
     amount: 14900, // ₹149 – ledger only; the real price is set in Play Console
-    flag: "is_paid",
-    paidAt: "paid_at",
-  },
-  listing: {
-    productId: "worker_listing",
-    amount: 14900,
-    flag: "is_worker_paid",
-    paidAt: "worker_paid_at",
   },
 } as const;
 export type Purpose = keyof typeof PURPOSES;
 
-export const toPurpose = (v: unknown): Purpose =>
-  v === "listing" ? "listing" : "contact";
+export const toPurpose = (_v: unknown): Purpose => "contact";
 
 export const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -54,16 +46,21 @@ export async function getUser(req: Request) {
   return error ? null : data.user;
 }
 
-/** Turns on the profile flag a purchase unlocks. Idempotent. */
+/** Turns on everything the purchase unlocks. Idempotent. */
 export async function grant(
   admin: ReturnType<typeof adminClient>,
   userId: string,
-  purpose: Purpose,
+  _purpose: Purpose,
 ) {
-  const { flag, paidAt } = PURPOSES[purpose];
+  const now = new Date().toISOString();
   const { error } = await admin
     .from("profiles")
-    .update({ [flag]: true, [paidAt]: new Date().toISOString() })
+    .update({
+      is_paid: true,
+      paid_at: now,
+      is_worker_paid: true,
+      worker_paid_at: now,
+    })
     .eq("id", userId);
   if (error) throw error;
 }

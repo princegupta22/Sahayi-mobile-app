@@ -20,7 +20,9 @@ class MessagesTab extends StatelessWidget {
 
     Widget body;
     if (convos.loading && convos.items.isEmpty) {
-      body = const Center(child: CircularProgressIndicator(color: AppColors.leaf));
+      body = const Center(
+        child: CircularProgressIndicator(color: AppColors.leaf),
+      );
     } else if (convos.error != null && convos.items.isEmpty) {
       body = _Message(
         icon: Icons.wifi_off_rounded,
@@ -57,7 +59,10 @@ class MessagesTab extends StatelessWidget {
           child: Text(
             S.of(context, 'messages'),
             style: const TextStyle(
-                fontFamily: AppTheme.headingFont, fontSize: AppTheme.headingSize, fontWeight: FontWeight.w800),
+              fontFamily: AppTheme.headingFont,
+              fontSize: AppTheme.headingSize,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
         Expanded(child: body),
@@ -71,7 +76,12 @@ class _Message extends StatelessWidget {
   final String title;
   final String? subtitle;
   final Widget? action;
-  const _Message({required this.icon, required this.title, this.subtitle, this.action});
+  const _Message({
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.action,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -83,14 +93,21 @@ class _Message extends StatelessWidget {
           children: [
             Icon(icon, size: 52, color: AppColors.divider),
             const SizedBox(height: 14),
-            Text(title,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+            ),
             if (subtitle != null) ...[
               const SizedBox(height: 6),
-              Text(subtitle!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: AppTheme.subheadingSize)),
+              Text(
+                subtitle!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: AppTheme.subheadingSize,
+                ),
+              ),
             ],
             if (action != null) action!,
           ],
@@ -147,7 +164,10 @@ class _ConversationTile extends StatelessWidget {
                     item.otherName.isEmpty ? '—' : item.otherName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -156,8 +176,12 @@ class _ConversationTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 13,
-                      color: item.unread ? AppColors.textPrimary : AppColors.textSecondary,
-                      fontWeight: item.unread ? FontWeight.w600 : FontWeight.w400,
+                      color: item.unread
+                          ? AppColors.textPrimary
+                          : AppColors.textSecondary,
+                      fontWeight: item.unread
+                          ? FontWeight.w600
+                          : FontWeight.w400,
                     ),
                   ),
                 ],
@@ -174,14 +198,19 @@ class _ConversationTile extends StatelessWidget {
                   ),
                   style: TextStyle(
                     fontSize: 11,
-                    color: item.unread ? AppColors.forest : AppColors.textSecondary,
+                    color: item.unread
+                        ? AppColors.forest
+                        : AppColors.textSecondary,
                     fontWeight: item.unread ? FontWeight.w700 : FontWeight.w400,
                   ),
                 ),
                 const SizedBox(height: 6),
                 if (item.unread)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.forest,
                       borderRadius: BorderRadius.circular(10),

@@ -106,8 +106,7 @@ class Worker {
     ratingCount: (m['rating_count'] as num?)?.toInt() ?? 0,
     phone: (m['phone'] as String?) ?? '',
     photoUrl: m['photo_url'] as String?,
-    workPhotoUrls: ((m['work_photo_urls'] as List?) ?? const [])
-        .cast<String>(),
+    workPhotoUrls: ((m['work_photo_urls'] as List?) ?? const []).cast<String>(),
     isAvailable: (m['is_available'] as bool?) ?? true,
     customService: (m['custom_service'] as String?) ?? '',
     phonePublic: (m['phone_public'] as bool?) ?? true,

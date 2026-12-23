@@ -32,10 +32,7 @@ class S {
       AppLanguage.english: 'City, e.g. Kochi',
       AppLanguage.malayalam: 'നഗരം, ഉദാ. കൊച്ചി',
     },
-    'search': {
-      AppLanguage.english: 'Search',
-      AppLanguage.malayalam: 'തിരയുക',
-    },
+    'search': {AppLanguage.english: 'Search', AppLanguage.malayalam: 'തിരയുക'},
     'all_services': {
       AppLanguage.english: 'All Services',
       AppLanguage.malayalam: 'എല്ലാ സേവനങ്ങളും',
@@ -106,7 +103,8 @@ class S {
     },
     'about_hint': {
       AppLanguage.english: 'Tell customers about your work…',
-      AppLanguage.malayalam: 'നിങ്ങളുടെ ജോലിയെക്കുറിച്ച് ഉപഭോക്താക്കളോട് പറയുക…',
+      AppLanguage.malayalam:
+          'നിങ്ങളുടെ ജോലിയെക്കുറിച്ച് ഉപഭോക്താക്കളോട് പറയുക…',
     },
     'work_photos': {
       AppLanguage.english: 'Photos of Your Work (2–3)',
@@ -155,7 +153,8 @@ class S {
     },
     'filter_by_location': {
       AppLanguage.english: 'Filter by city or country',
-      AppLanguage.malayalam: 'നഗരം അല്ലെങ്കിൽ രാജ്യം അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക',
+      AppLanguage.malayalam:
+          'നഗരം അല്ലെങ്കിൽ രാജ്യം അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക',
     },
     'workers_found': {
       AppLanguage.english: 'workers found',
@@ -187,10 +186,7 @@ class S {
       AppLanguage.english: 'Send Message',
       AppLanguage.malayalam: 'സന്ദേശം അയയ്ക്കുക',
     },
-    'about': {
-      AppLanguage.english: 'About',
-      AppLanguage.malayalam: 'വിവരണം',
-    },
+    'about': {AppLanguage.english: 'About', AppLanguage.malayalam: 'വിവരണം'},
     'work_gallery': {
       AppLanguage.english: 'Work Gallery',
       AppLanguage.malayalam: 'ജോലി ഗാലറി',
@@ -213,17 +209,15 @@ class S {
       AppLanguage.english: 'Settings',
       AppLanguage.malayalam: 'ക്രമീകരണങ്ങൾ',
     },
-    'language': {
-      AppLanguage.english: 'Language',
-      AppLanguage.malayalam: 'ഭാഷ',
-    },
+    'language': {AppLanguage.english: 'Language', AppLanguage.malayalam: 'ഭാഷ'},
     'logout': {
       AppLanguage.english: 'Log Out',
       AppLanguage.malayalam: 'ലോഗ് ഔട്ട്',
     },
     'no_listing_yet': {
       AppLanguage.english: "You haven't listed your work yet",
-      AppLanguage.malayalam: 'നിങ്ങൾ ഇതുവരെ നിങ്ങളുടെ ജോലി ലിസ്റ്റ് ചെയ്തിട്ടില്ല',
+      AppLanguage.malayalam:
+          'നിങ്ങൾ ഇതുവരെ നിങ്ങളുടെ ജോലി ലിസ്റ്റ് ചെയ്തിട്ടില്ല',
     },
     'create_listing': {
       AppLanguage.english: 'Create Worker Profile',
@@ -232,6 +226,42 @@ class S {
     'coming_soon': {
       AppLanguage.english: 'Coming soon',
       AppLanguage.malayalam: 'ഉടൻ വരുന്നു',
+    },
+    'attach_document': {
+      AppLanguage.english: 'Send a document',
+      AppLanguage.malayalam: 'ഡോക്യുമെന്റ് അയയ്ക്കുക',
+    },
+    'hold_to_record': {
+      AppLanguage.english: 'Hold to record, release to send',
+      AppLanguage.malayalam: 'റെക്കോർഡ് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക, അയയ്ക്കാൻ വിടുക',
+    },
+    'slide_to_cancel': {
+      AppLanguage.english: 'Slide to cancel',
+      AppLanguage.malayalam: 'റദ്ദാക്കാൻ സ്ലൈഡ് ചെയ്യുക',
+    },
+    'mic_denied': {
+      AppLanguage.english: 'Microphone access is off. Turn it on in Settings.',
+      AppLanguage.malayalam: 'മൈക്രോഫോൺ ആക്‌സസ് ഓഫ് ആണ്. സെറ്റിംഗ്സിൽ ഓൺ ചെയ്യുക.',
+    },
+    'record_failed': {
+      AppLanguage.english: 'Recording failed. Try again.',
+      AppLanguage.malayalam: 'റെക്കോർഡിംഗ് പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.',
+    },
+    'file_too_large': {
+      AppLanguage.english: 'File is too large. The limit is 16 MB.',
+      AppLanguage.malayalam: 'ഫയൽ വളരെ വലുതാണ്. പരിധി 16 MB.',
+    },
+    'file_type_not_allowed': {
+      AppLanguage.english: 'This file type cannot be shared.',
+      AppLanguage.malayalam: 'ഈ തരം ഫയൽ പങ്കിടാൻ കഴിയില്ല.',
+    },
+    'file_no_app': {
+      AppLanguage.english: 'No app on this phone can open this file.',
+      AppLanguage.malayalam: 'ഈ ഫയൽ തുറക്കാൻ ഫോണിൽ ആപ്പ് ഇല്ല.',
+    },
+    'file_open_failed': {
+      AppLanguage.english: 'Could not open the file. Try again.',
+      AppLanguage.malayalam: 'ഫയൽ തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.',
     },
     'type_a_message': {
       AppLanguage.english: 'Type a message…',
@@ -283,7 +313,8 @@ class S {
     },
     'signup_subtitle': {
       AppLanguage.english: 'Join Sahayi to find work or trusted help nearby.',
-      AppLanguage.malayalam: 'ജോലി കണ്ടെത്താനോ വിശ്വസനീയമായ സഹായം കണ്ടെത്താനോ സഹായിയിൽ ചേരുക.',
+      AppLanguage.malayalam:
+          'ജോലി കണ്ടെത്താനോ വിശ്വസനീയമായ സഹായം കണ്ടെത്താനോ സഹായിയിൽ ചേരുക.',
     },
     'consent_terms': {
       AppLanguage.english:
@@ -329,41 +360,33 @@ class S {
       AppLanguage.english: 'Reliable service, now at your home too.',
       AppLanguage.malayalam: 'വിശ്വസനീയ സേവനം, ഇനി നിങ്ങളുടെ വീട്ടിലും.',
     },
-    'unlock_contact': {
-      AppLanguage.english: 'Unlock Contact',
-      AppLanguage.malayalam: 'ബന്ധപ്പെടൽ അൺലോക്ക് ചെയ്യുക',
+    'access_title': {
+      AppLanguage.english: 'Activate Sahayi',
+      AppLanguage.malayalam: 'സഹായി സജീവമാക്കുക',
     },
-    'unlock_subtitle': {
-      AppLanguage.english: 'Pay once to message and call any worker on Sahayi.',
-      AppLanguage.malayalam: 'സഹായിയിലെ ഏത് തൊഴിലാളിക്കും സന്ദേശം അയയ്ക്കാനും വിളിക്കാനും ഒരിക്കൽ മാത്രം പണമടയ്ക്കുക.',
+    'access_subtitle': {
+      AppLanguage.english:
+          'Pay once to use the app: worker listing, contacts and messages are all unlocked.',
+      AppLanguage.malayalam:
+          'ആപ്പ് ഉപയോഗിക്കാൻ ഒരിക്കൽ മാത്രം പണമടയ്ക്കുക: തൊഴിലാളി ലിസ്റ്റിംഗ്, കോൺടാക്റ്റുകൾ, സന്ദേശങ്ങൾ എല്ലാം അൺലോക്ക് ആകും.',
     },
-    'unlock_fee': {
-      AppLanguage.english: 'Contact Unlock Fee',
-      AppLanguage.malayalam: 'ബന്ധപ്പെടൽ അൺലോക്ക് ഫീസ്',
+    'access_fee': {
+      AppLanguage.english: 'Sahayi Access Fee',
+      AppLanguage.malayalam: 'സഹായി ആക്സസ് ഫീസ്',
     },
-    'listing_fee_title': {
-      AppLanguage.english: 'Publish Your Profile',
-      AppLanguage.malayalam: 'നിങ്ങളുടെ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കുക',
+    'perk_listing': {
+      AppLanguage.english: 'Worker listing: publish your own profile',
+      AppLanguage.malayalam:
+          'തൊഴിലാളി ലിസ്റ്റിംഗ്: നിങ്ങളുടെ പ്രൊഫൈൽ പ്രസിദ്ധീകരിക്കാം',
     },
-    'listing_fee_subtitle': {
-      AppLanguage.english: 'A small one-time fee keeps worker profiles genuine and spam-free.',
-      AppLanguage.malayalam: 'തൊഴിലാളി പ്രൊഫൈലുകൾ യഥാർത്ഥവും സ്പാം രഹിതവുമായി നിലനിർത്താൻ ഒരു ചെറിയ ഒറ്റത്തവണ ഫീസ്.',
+    'perk_contacts': {
+      AppLanguage.english: 'Unlock contacts: call any worker',
+      AppLanguage.malayalam:
+          'കോൺടാക്റ്റുകൾ അൺലോക്ക്: ഏത് തൊഴിലാളിയെയും വിളിക്കാം',
     },
-    'listing_fee': {
-      AppLanguage.english: 'Worker Profile Fee',
-      AppLanguage.malayalam: 'തൊഴിലാളി പ്രൊഫൈൽ ഫീസ്',
-    },
-    'perk_listed': {
-      AppLanguage.english: 'Your profile shown to customers',
-      AppLanguage.malayalam: 'നിങ്ങളുടെ പ്രൊഫൈൽ ഉപഭോക്താക്കൾക്ക് കാണാം',
-    },
-    'perk_get_contacted': {
-      AppLanguage.english: 'Customers can message and call you',
-      AppLanguage.malayalam: 'ഉപഭോക്താക്കൾക്ക് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാനും വിളിക്കാനും കഴിയും',
-    },
-    'perk_edit_anytime': {
-      AppLanguage.english: 'Edit your profile any time',
-      AppLanguage.malayalam: 'എപ്പോൾ വേണമെങ്കിലും പ്രൊഫൈൽ എഡിറ്റ് ചെയ്യാം',
+    'perk_message': {
+      AppLanguage.english: 'Message any worker',
+      AppLanguage.malayalam: 'ഏത് തൊഴിലാളിക്കും സന്ദേശം അയയ്ക്കാം',
     },
     'available': {
       AppLanguage.english: 'Available',
@@ -379,15 +402,19 @@ class S {
     },
     'now_available': {
       AppLanguage.english: 'Customers now see you as Available',
-      AppLanguage.malayalam: 'ഉപഭോക്താക്കൾ ഇപ്പോൾ നിങ്ങളെ "ലഭ്യമാണ്" എന്ന് കാണും',
+      AppLanguage.malayalam:
+          'ഉപഭോക്താക്കൾ ഇപ്പോൾ നിങ്ങളെ "ലഭ്യമാണ്" എന്ന് കാണും',
     },
     'now_booked': {
       AppLanguage.english: 'Customers now see you as Booked',
-      AppLanguage.malayalam: 'ഉപഭോക്താക്കൾ ഇപ്പോൾ നിങ്ങളെ "ബുക്ക് ചെയ്തു" എന്ന് കാണും',
+      AppLanguage.malayalam:
+          'ഉപഭോക്താക്കൾ ഇപ്പോൾ നിങ്ങളെ "ബുക്ക് ചെയ്തു" എന്ന് കാണും',
     },
     'availability_hint': {
-      AppLanguage.english: 'Turn off when you are booked. Customers will see "Booked".',
-      AppLanguage.malayalam: 'ബുക്ക് ആയിരിക്കുമ്പോൾ ഓഫ് ചെയ്യുക. ഉപഭോക്താക്കൾ "ബുക്ക് ചെയ്തു" എന്ന് കാണും.',
+      AppLanguage.english:
+          'Turn off when you are booked. Customers will see "Booked".',
+      AppLanguage.malayalam:
+          'ബുക്ക് ആയിരിക്കുമ്പോൾ ഓഫ് ചെയ്യുക. ഉപഭോക്താക്കൾ "ബുക്ക് ചെയ്തു" എന്ന് കാണും.',
     },
     'incl_taxes': {
       AppLanguage.english: '(Inclusive of all Taxes)',
@@ -396,18 +423,6 @@ class S {
     'one_time': {
       AppLanguage.english: 'One-time charge, no renewals',
       AppLanguage.malayalam: 'ഒറ്റത്തവണ ചാർജ്, പുതുക്കൽ ഇല്ല',
-    },
-    'perk_message': {
-      AppLanguage.english: 'Message any worker',
-      AppLanguage.malayalam: 'ഏത് തൊഴിലാളിക്കും സന്ദേശം അയയ്ക്കാം',
-    },
-    'perk_call': {
-      AppLanguage.english: 'Call any worker',
-      AppLanguage.malayalam: 'ഏത് തൊഴിലാളിയെയും വിളിക്കാം',
-    },
-    'perk_all_workers': {
-      AppLanguage.english: 'Works for every worker on Sahayi',
-      AppLanguage.malayalam: 'സഹായിയിലെ എല്ലാ തൊഴിലാളികൾക്കും ബാധകം',
     },
     'pay_now': {
       AppLanguage.english: 'Pay Now',
@@ -439,7 +454,8 @@ class S {
     },
     'err_phone_taken': {
       AppLanguage.english: 'This email is already registered. Please log in.',
-      AppLanguage.malayalam: 'ഈ ഇമെയിൽ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. ദയവായി പ്രവേശിക്കുക.',
+      AppLanguage.malayalam:
+          'ഈ ഇമെയിൽ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. ദയവായി പ്രവേശിക്കുക.',
     },
     'err_network': {
       AppLanguage.english: 'No internet connection. Please try again.',
@@ -450,28 +466,36 @@ class S {
       AppLanguage.malayalam: 'ഒരുപാട് ശ്രമങ്ങൾ. ഒരു മിനിറ്റ് കാത്തിരിക്കുക.',
     },
     'err_email_send': {
-      AppLanguage.english: 'Could not send the email. Please try again in a few minutes.',
-      AppLanguage.malayalam: 'ഇമെയിൽ അയയ്ക്കാനായില്ല. കുറച്ച് മിനിറ്റിനു ശേഷം വീണ്ടും ശ്രമിക്കുക.',
+      AppLanguage.english:
+          'Could not send the email. Please try again in a few minutes.',
+      AppLanguage.malayalam:
+          'ഇമെയിൽ അയയ്ക്കാനായില്ല. കുറച്ച് മിനിറ്റിനു ശേഷം വീണ്ടും ശ്രമിക്കുക.',
     },
     'err_payment': {
-      AppLanguage.english: 'Payment could not be completed. If money was deducted, it will unlock shortly.',
-      AppLanguage.malayalam: 'പേയ്‌മെന്റ് പൂർത്തിയായില്ല. പണം പോയെങ്കിൽ ഉടൻ അൺലോക്ക് ആകും.',
+      AppLanguage.english:
+          'Payment could not be completed. If money was deducted, it will unlock shortly.',
+      AppLanguage.malayalam:
+          'പേയ്‌മെന്റ് പൂർത്തിയായില്ല. പണം പോയെങ്കിൽ ഉടൻ അൺലോക്ക് ആകും.',
     },
     'err_generic': {
       AppLanguage.english: 'Something went wrong. Please try again.',
       AppLanguage.malayalam: 'എന്തോ പിഴവ് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കുക.',
     },
     'err_setup_confirm': {
-      AppLanguage.english: 'Server setup: turn OFF "Confirm email" in Supabase Auth settings.',
-      AppLanguage.malayalam: 'സെർവർ സെറ്റപ്പ്: Supabase Auth-ൽ "Confirm email" ഓഫ് ചെയ്യുക.',
+      AppLanguage.english:
+          'Server setup: turn OFF "Confirm email" in Supabase Auth settings.',
+      AppLanguage.malayalam:
+          'സെർവർ സെറ്റപ്പ്: Supabase Auth-ൽ "Confirm email" ഓഫ് ചെയ്യുക.',
     },
     'retry': {
       AppLanguage.english: 'Retry',
       AppLanguage.malayalam: 'വീണ്ടും ശ്രമിക്കുക',
     },
     'no_phone': {
-      AppLanguage.english: 'This worker has not shared a phone number. Send a message instead.',
-      AppLanguage.malayalam: 'ഈ തൊഴിലാളി ഫോൺ നമ്പർ നൽകിയിട്ടില്ല. സന്ദേശം അയയ്ക്കുക.',
+      AppLanguage.english:
+          'This worker has not shared a phone number. Send a message instead.',
+      AppLanguage.malayalam:
+          'ഈ തൊഴിലാളി ഫോൺ നമ്പർ നൽകിയിട്ടില്ല. സന്ദേശം അയയ്ക്കുക.',
     },
     'cant_message_self': {
       AppLanguage.english: 'This is your own listing.',
@@ -482,17 +506,16 @@ class S {
       AppLanguage.malayalam: 'ഫോൺ ഡയലർ തുറക്കാനായില്ല.',
     },
     'photo_denied': {
-      AppLanguage.english: 'Photo access is off. Enable it in Settings to add photos.',
-      AppLanguage.malayalam: 'ഫോട്ടോ ആക്‌സസ് ഓഫ് ആണ്. ഫോട്ടോ ചേർക്കാൻ സെറ്റിംഗ്സിൽ ഓൺ ചെയ്യുക.',
+      AppLanguage.english:
+          'Photo access is off. Enable it in Settings to add photos.',
+      AppLanguage.malayalam:
+          'ഫോട്ടോ ആക്‌സസ് ഓഫ് ആണ്. ഫോട്ടോ ചേർക്കാൻ സെറ്റിംഗ്സിൽ ഓൺ ചെയ്യുക.',
     },
     'send_failed': {
       AppLanguage.english: 'Message not sent. Try again.',
       AppLanguage.malayalam: 'സന്ദേശം അയച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.',
     },
-    'new_label': {
-      AppLanguage.english: 'New',
-      AppLanguage.malayalam: 'പുതിയത്',
-    },
+    'new_label': {AppLanguage.english: 'New', AppLanguage.malayalam: 'പുതിയത്'},
     'update_listing': {
       AppLanguage.english: 'Update Listing',
       AppLanguage.malayalam: 'ലിസ്റ്റിംഗ് പുതുക്കുക',
@@ -511,11 +534,13 @@ class S {
     },
     'no_conversations_hint': {
       AppLanguage.english: 'Message a worker to start chatting.',
-      AppLanguage.malayalam: 'ചാറ്റ് തുടങ്ങാൻ ഒരു തൊഴിലാളിക്ക് സന്ദേശം അയയ്ക്കുക.',
+      AppLanguage.malayalam:
+          'ചാറ്റ് തുടങ്ങാൻ ഒരു തൊഴിലാളിക്ക് സന്ദേശം അയയ്ക്കുക.',
     },
     'no_workers_yet': {
       AppLanguage.english: 'No workers listed yet. Be the first!',
-      AppLanguage.malayalam: 'ഇതുവരെ തൊഴിലാളികളെ ലിസ്റ്റ് ചെയ്തിട്ടില്ല. ആദ്യത്തെയാളാകൂ!',
+      AppLanguage.malayalam:
+          'ഇതുവരെ തൊഴിലാളികളെ ലിസ്റ്റ് ചെയ്തിട്ടില്ല. ആദ്യത്തെയാളാകൂ!',
     },
     'sahayi_member': {
       AppLanguage.english: 'Sahayi member',
@@ -538,8 +563,10 @@ class S {
       AppLanguage.malayalam: 'ബന്ധപ്പെടാനുള്ള ഓപ്ഷനുകൾ',
     },
     'contact_options_hint': {
-      AppLanguage.english: 'Customers only see the Call and Message buttons you turn on.',
-      AppLanguage.malayalam: 'നിങ്ങൾ ഓൺ ചെയ്ത കോൾ, സന്ദേശ ബട്ടണുകൾ മാത്രമേ ഉപഭോക്താക്കൾ കാണൂ.',
+      AppLanguage.english:
+          'Customers only see the Call and Message buttons you turn on.',
+      AppLanguage.malayalam:
+          'നിങ്ങൾ ഓൺ ചെയ്ത കോൾ, സന്ദേശ ബട്ടണുകൾ മാത്രമേ ഉപഭോക്താക്കൾ കാണൂ.',
     },
     'who_can_see_number': {
       AppLanguage.english: 'Who can see my number',
@@ -571,19 +598,23 @@ class S {
     },
     'phone_now_private': {
       AppLanguage.english: 'Your number is now hidden. Only you can see it.',
-      AppLanguage.malayalam: 'നിങ്ങളുടെ നമ്പർ മറച്ചു. നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.',
+      AppLanguage.malayalam:
+          'നിങ്ങളുടെ നമ്പർ മറച്ചു. നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.',
     },
     'messages_now_on': {
       AppLanguage.english: 'Customers can now message you',
-      AppLanguage.malayalam: 'ഉപഭോക്താക്കൾക്ക് ഇപ്പോൾ നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാം',
+      AppLanguage.malayalam:
+          'ഉപഭോക്താക്കൾക്ക് ഇപ്പോൾ നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാം',
     },
     'messages_now_off': {
       AppLanguage.english: 'Messages are turned off for your profile',
       AppLanguage.malayalam: 'നിങ്ങളുടെ പ്രൊഫൈലിൽ സന്ദേശങ്ങൾ ഓഫ് ചെയ്തു',
     },
     'not_taking_contact': {
-      AppLanguage.english: 'This worker is not taking calls or messages right now.',
-      AppLanguage.malayalam: 'ഈ തൊഴിലാളി ഇപ്പോൾ കോളുകളോ സന്ദേശങ്ങളോ സ്വീകരിക്കുന്നില്ല.',
+      AppLanguage.english:
+          'This worker is not taking calls or messages right now.',
+      AppLanguage.malayalam:
+          'ഈ തൊഴിലാളി ഇപ്പോൾ കോളുകളോ സന്ദേശങ്ങളോ സ്വീകരിക്കുന്നില്ല.',
     },
     'call_worker': {
       AppLanguage.english: 'Call',
@@ -598,20 +629,27 @@ class S {
       AppLanguage.malayalam: 'പർച്ചേസുകൾ ആൻഡ്രോയിഡിൽ മാത്രമേ ലഭ്യമുള്ളൂ.',
     },
     'err_billing_unavailable': {
-      AppLanguage.english: 'Google Play is not available. Update Google Play and try again.',
-      AppLanguage.malayalam: 'ഗൂഗിൾ പ്ലേ ലഭ്യമല്ല. ഗൂഗിൾ പ്ലേ അപ്ഡേറ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.',
+      AppLanguage.english:
+          'Google Play is not available. Update Google Play and try again.',
+      AppLanguage.malayalam:
+          'ഗൂഗിൾ പ്ലേ ലഭ്യമല്ല. ഗൂഗിൾ പ്ലേ അപ്ഡേറ്റ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.',
     },
     'err_product_not_found': {
-      AppLanguage.english: 'This purchase is not available right now. Please try later.',
+      AppLanguage.english:
+          'This purchase is not available right now. Please try later.',
       AppLanguage.malayalam: 'ഈ പർച്ചേസ് ഇപ്പോൾ ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.',
     },
     'err_purchase_used': {
-      AppLanguage.english: 'This purchase was already used for another account.',
-      AppLanguage.malayalam: 'ഈ പർച്ചേസ് മറ്റൊരു അക്കൗണ്ടിനായി ഇതിനകം ഉപയോഗിച്ചു.',
+      AppLanguage.english:
+          'This purchase was already used for another account.',
+      AppLanguage.malayalam:
+          'ഈ പർച്ചേസ് മറ്റൊരു അക്കൗണ്ടിനായി ഇതിനകം ഉപയോഗിച്ചു.',
     },
     'payment_pending': {
-      AppLanguage.english: 'Your payment is pending. You will be unlocked once Google Play confirms it.',
-      AppLanguage.malayalam: 'നിങ്ങളുടെ പേയ്‌മെന്റ് തീർപ്പാക്കാനുണ്ട്. ഗൂഗിൾ പ്ലേ സ്ഥിരീകരിച്ചാൽ അൺലോക്ക് ആകും.',
+      AppLanguage.english:
+          'Your payment is pending. You will be unlocked once Google Play confirms it.',
+      AppLanguage.malayalam:
+          'നിങ്ങളുടെ പേയ്‌മെന്റ് തീർപ്പാക്കാനുണ്ട്. ഗൂഗിൾ പ്ലേ സ്ഥിരീകരിച്ചാൽ അൺലോക്ക് ആകും.',
     },
     'forgot_password': {
       AppLanguage.english: 'Forgot password?',
@@ -622,8 +660,10 @@ class S {
       AppLanguage.malayalam: 'പാസ്‌വേഡ് മറന്നു',
     },
     'forgot_subtitle': {
-      AppLanguage.english: 'Enter your registered email. We will send you a verification code.',
-      AppLanguage.malayalam: 'രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ നൽകുക. ഞങ്ങൾ ഒരു വെരിഫിക്കേഷൻ കോഡ് അയയ്ക്കും.',
+      AppLanguage.english:
+          'Enter your registered email. We will send you a verification code.',
+      AppLanguage.malayalam:
+          'രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ നൽകുക. ഞങ്ങൾ ഒരു വെരിഫിക്കേഷൻ കോഡ് അയയ്ക്കും.',
     },
     'send_code': {
       AppLanguage.english: 'Send Code',
@@ -667,11 +707,13 @@ class S {
     },
     'err_otp_invalid': {
       AppLanguage.english: 'Invalid or expired code. Try again.',
-      AppLanguage.malayalam: 'കോഡ് തെറ്റാണ് അല്ലെങ്കിൽ കാലാവധി കഴിഞ്ഞു. വീണ്ടും ശ്രമിക്കുക.',
+      AppLanguage.malayalam:
+          'കോഡ് തെറ്റാണ് അല്ലെങ്കിൽ കാലാവധി കഴിഞ്ഞു. വീണ്ടും ശ്രമിക്കുക.',
     },
     'err_same_password': {
       AppLanguage.english: 'New password must be different from the old one.',
-      AppLanguage.malayalam: 'പുതിയ പാസ്‌വേഡ് പഴയതിൽ നിന്ന് വ്യത്യസ്തമായിരിക്കണം.',
+      AppLanguage.malayalam:
+          'പുതിയ പാസ്‌വേഡ് പഴയതിൽ നിന്ന് വ്യത്യസ്തമായിരിക്കണം.',
     },
     'reset_title': {
       AppLanguage.english: 'Set new password',
@@ -679,7 +721,8 @@ class S {
     },
     'reset_subtitle': {
       AppLanguage.english: 'Choose a password you have not used before.',
-      AppLanguage.malayalam: 'മുമ്പ് ഉപയോഗിക്കാത്ത ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക.',
+      AppLanguage.malayalam:
+          'മുമ്പ് ഉപയോഗിക്കാത്ത ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക.',
     },
     'new_password': {
       AppLanguage.english: 'New Password',
@@ -757,10 +800,7 @@ class S {
       AppLanguage.english: 'Show fewer',
       AppLanguage.malayalam: 'കുറച്ച് കാണിക്കുക',
     },
-    'you_label': {
-      AppLanguage.english: 'You',
-      AppLanguage.malayalam: 'നിങ്ങൾ',
-    },
+    'you_label': {AppLanguage.english: 'You', AppLanguage.malayalam: 'നിങ്ങൾ'},
     'reviews_load_failed': {
       AppLanguage.english: 'Could not load reviews',
       AppLanguage.malayalam: 'റിവ്യൂകൾ ലോഡ് ചെയ്യാനായില്ല',
@@ -778,8 +818,10 @@ class S {
       AppLanguage.malayalam: 'അക്കൗണ്ട് ഇല്ലാതാക്കണോ?',
     },
     'delete_account_body': {
-      AppLanguage.english: 'This permanently deletes your account, worker listing, photos, reviews and chats. Purchases are not restored. This cannot be undone.',
-      AppLanguage.malayalam: 'ഇത് നിങ്ങളുടെ അക്കൗണ്ട്, തൊഴിലാളി ലിസ്റ്റിംഗ്, ഫോട്ടോകൾ, റിവ്യൂകൾ, ചാറ്റുകൾ എന്നിവ എന്നെന്നേക്കുമായി ഇല്ലാതാക്കും. വാങ്ങലുകൾ തിരികെ ലഭിക്കില്ല. ഇത് പഴയപടിയാക്കാനാവില്ല.',
+      AppLanguage.english:
+          'This permanently deletes your account, worker listing, photos, reviews and chats. Purchases are not restored. This cannot be undone.',
+      AppLanguage.malayalam:
+          'ഇത് നിങ്ങളുടെ അക്കൗണ്ട്, തൊഴിലാളി ലിസ്റ്റിംഗ്, ഫോട്ടോകൾ, റിവ്യൂകൾ, ചാറ്റുകൾ എന്നിവ എന്നെന്നേക്കുമായി ഇല്ലാതാക്കും. വാങ്ങലുകൾ തിരികെ ലഭിക്കില്ല. ഇത് പഴയപടിയാക്കാനാവില്ല.',
     },
     'delete_account_confirm': {
       AppLanguage.english: 'Yes, delete',
@@ -791,7 +833,8 @@ class S {
     },
     'err_delete_account': {
       AppLanguage.english: 'Could not delete your account. Please try again.',
-      AppLanguage.malayalam: 'അക്കൗണ്ട് ഇല്ലാതാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.',
+      AppLanguage.malayalam:
+          'അക്കൗണ്ട് ഇല്ലാതാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.',
     },
     'own_listing_no_rate': {
       AppLanguage.english: 'You cannot rate your own profile',
@@ -799,7 +842,8 @@ class S {
     },
     'rating_hint_half': {
       AppLanguage.english: 'Tap or slide on the stars. Half stars work too.',
-      AppLanguage.malayalam: 'നക്ഷത്രങ്ങളിൽ തൊടുകയോ നീക്കുകയോ ചെയ്യുക. പകുതി നക്ഷത്രവും നൽകാം.',
+      AppLanguage.malayalam:
+          'നക്ഷത്രങ്ങളിൽ തൊടുകയോ നീക്കുകയോ ചെയ്യുക. പകുതി നക്ഷത്രവും നൽകാം.',
     },
   };
 

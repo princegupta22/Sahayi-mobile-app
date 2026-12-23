@@ -6,6 +6,7 @@ import '../../theme/app_theme.dart';
 import '../../config/supabase_config.dart';
 import '../auth/login_screen.dart';
 import '../dashboard/dashboard_screen.dart';
+import '../payment/payment_screen.dart';
 
 /// One controller drives the whole sequence (no spinner, no timers), so the
 /// splash is a single smooth, deterministic timeline:
@@ -32,34 +33,41 @@ class _SplashScreenState extends State<SplashScreen>
     _c =
         AnimationController(
           vsync: this,
-          duration: const Duration(milliseconds: 4000),
+          duration: const Duration(milliseconds: 1400),
         )..addStatusListener((status) {
           if (status == AnimationStatus.completed) _goNext();
         });
   }
 
   @override
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+
     if (_precached) return;
     _precached = true;
-    // Decode the logo before the first frame of the animation so the
-    // intro never stutters.
-    precacheImage(const AssetImage('assets/logo.png'), context).whenComplete(
-      () {
-        if (mounted) _c.forward();
-      },
-    );
+
+    precacheImage(const AssetImage('assets/logo.png'), context)
+        .timeout(const Duration(seconds: 3))
+        .then<void>(
+          (_) {
+            if (mounted) _c.forward();
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            debugPrint('Splash image loading failed: $error');
+            if (mounted) _c.forward();
+          },
+        );
   }
 
   void _goNext() {
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 450),
+        transitionDuration: const Duration(milliseconds: 250),
         pageBuilder: (_, anim, secondary) =>
             supabase.auth.currentSession != null
-            ? const DashboardScreen()
+            ? const AccessGate(child: DashboardScreen())
             : const LoginScreen(),
         transitionsBuilder: (_, anim, secondary, child) =>
             FadeTransition(opacity: anim, child: child),

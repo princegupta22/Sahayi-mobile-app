@@ -23,8 +23,12 @@ class ContactButtons extends StatelessWidget {
   /// True when there is at least one button to show.
   static bool isVisible(Worker w) => w.phonePublic || w.allowMessages;
 
-  Widget _wide(BuildContext context, IconData icon, String labelKey,
-      VoidCallback onTap) {
+  Widget _wide(
+    BuildContext context,
+    IconData icon,
+    String labelKey,
+    VoidCallback onTap,
+  ) {
     return SizedBox(
       height: height,
       width: double.infinity,
@@ -55,12 +59,20 @@ class ContactButtons extends StatelessWidget {
     if (!canCall && !canMessage) return const SizedBox.shrink();
 
     if (canCall && !canMessage) {
-      return _wide(context, Icons.call_rounded, 'call_worker',
-          () => callWorker(context, worker));
+      return _wide(
+        context,
+        Icons.call_rounded,
+        'call_worker',
+        () => callWorker(context, worker),
+      );
     }
     if (canMessage && !canCall) {
-      return _wide(context, Icons.chat_bubble_outline_rounded, 'send_message',
-          () => messageWorker(context, worker));
+      return _wide(
+        context,
+        Icons.chat_bubble_outline_rounded,
+        'send_message',
+        () => messageWorker(context, worker),
+      );
     }
 
     return Row(
@@ -74,15 +86,22 @@ class ContactButtons extends StatelessWidget {
             child: SizedBox(
               width: height,
               height: height,
-              child: Icon(Icons.call_rounded,
-                  size: height * 0.4, color: AppColors.forest),
+              child: Icon(
+                Icons.call_rounded,
+                size: height * 0.4,
+                color: AppColors.forest,
+              ),
             ),
           ),
         ),
         SizedBox(width: height > 50 ? 12 : 10),
         Expanded(
-          child: _wide(context, Icons.chat_bubble_outline_rounded,
-              'send_message', () => messageWorker(context, worker)),
+          child: _wide(
+            context,
+            Icons.chat_bubble_outline_rounded,
+            'send_message',
+            () => messageWorker(context, worker),
+          ),
         ),
       ],
     );

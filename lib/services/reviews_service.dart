@@ -5,6 +5,7 @@ class Review {
   final String id;
   final String workerId;
   final String reviewerId;
+
   /// 0.5 – 5.0 in steps of 0.5.
   final double rating;
   final String comment;
@@ -43,7 +44,8 @@ class Review {
 class ReviewsService {
   ReviewsService._();
 
-  static const _columns = 'id, worker_id, reviewer_id, rating, comment, '
+  static const _columns =
+      'id, worker_id, reviewer_id, rating, comment, '
       'created_at, profiles(name, avatar_url)';
 
   /// Newest first.
@@ -80,9 +82,10 @@ class ReviewsService {
     final data = {'rating': rating, 'comment': comment.trim()};
     final id = existingId ?? (await mine(workerId))?.id;
     if (id == null) {
-      await supabase
-          .from('worker_reviews')
-          .insert({...data, 'worker_id': workerId});
+      await supabase.from('worker_reviews').insert({
+        ...data,
+        'worker_id': workerId,
+      });
     } else {
       await supabase.from('worker_reviews').update(data).eq('id', id);
     }

@@ -52,9 +52,8 @@ BUILT FOR EVERYONE
 • No ads
 
 PRICING (one-time, no subscription)
-• Contact unlock: ₹149 one time to call and message workers
-• Worker profile: ₹149 one time to publish your profile
-Browsing workers is free. Payments are made securely through Google Play.
+• ₹149 one time after signup unlocks the whole app: worker listing, contacts and messages
+Payments are made securely through Google Play.
 
 YOUR PRIVACY
 Worker phone numbers are shown only if the worker chooses "Public". Your email is never shown to other users. Our full privacy policy is linked on this store page.
@@ -93,9 +92,8 @@ Questions or feedback? Write to sahayi2026@gmail.com
 • നിങ്ങളുടെ നമ്പർ ആർക്ക് കാണാം (ഞാൻ മാത്രം / എല്ലാവർക്കും), സന്ദേശങ്ങൾ സ്വീകരിക്കണോ വേണ്ടയോ എന്ന് നിങ്ങൾ തീരുമാനിക്കുക
 
 വില (ഒറ്റത്തവണ, സബ്സ്ക്രിപ്ഷൻ ഇല്ല)
-• ബന്ധപ്പെടൽ അൺലോക്ക്: ₹149
-• തൊഴിലാളി പ്രൊഫൈൽ: ₹149
-തൊഴിലാളികളെ കാണുന്നത് സൗജന്യം. പേയ്‌മെന്റ് ഗൂഗിൾ പ്ലേ വഴി.
+• സൈൻ അപ്പിന് ശേഷം ഒരിക്കൽ ₹149: തൊഴിലാളി ലിസ്റ്റിംഗ്, കോൺടാക്റ്റുകൾ, സന്ദേശങ്ങൾ എല്ലാം അൺലോക്ക്
+പേയ്‌മെന്റ് ഗൂഗിൾ പ്ലേ വഴി.
 
 സംശയങ്ങൾക്ക്: sahayi2026@gmail.com
 ```
@@ -114,12 +112,11 @@ First release of Sahayi.
 
 ## 2. In-app products (Monetize → Products → In-app products)
 
-Create both as **one-time products**, status Active. Product IDs must match exactly (they are in the code).
+Create ONE **one-time product**, status Active (`worker_listing` is no longer used). Product IDs must match exactly (they are in the code).
 
 | Product ID | Name | Description | Price |
 |---|---|---|---|
-| `contact_unlock` | Contact unlock | One-time payment to call and message any worker on Sahayi. | ₹149 |
-| `worker_listing` | Worker profile | One-time payment to publish your worker profile on Sahayi. | ₹149 |
+| `contact_unlock` | Sahayi access | One-time payment to unlock worker listing, contacts and messages on Sahayi. | ₹149 |
 
 Do **not** make them subscriptions. The app consumes the purchase after unlocking the account, so the same Google account can buy again for another Sahayi account.
 
@@ -165,10 +162,12 @@ Can users request data deletion? **Yes**, deletion URL: *(your published `delete
 | Address / city | Yes (city typed in worker profile, no device location) | No | Required for workers | App functionality |
 | Photos | Yes | No | Optional | App functionality |
 | Messages (in-app messages) | Yes | No | Optional | App functionality |
+| Voice or sound recordings (voice messages) | Yes | No | Optional | App functionality |
+| Files and docs (documents sent in chat) | Yes | No | Optional | App functionality |
 | Purchase history | Yes | No | Required to unlock | App functionality, Account management |
 | Other info (service, experience, description) | Yes | No | Required for workers | App functionality |
 
-Not collected: precise/approximate device location, contacts, call logs, SMS, files, audio, video, health, web history, device ID, crash logs, diagnostics.
+Not collected: precise/approximate device location, contacts, call logs, SMS, video, health, web history, device ID, crash logs, diagnostics.
 For "Photos": mark **Photos** only (not "Videos"). Data is **not** processed ephemerally.
 
 ### Permissions declarations

@@ -32,9 +32,15 @@ class CategoryThumb extends StatelessWidget {
           Positioned(
             right: -size * 0.18,
             bottom: -size * 0.18,
-            child: Icon(icon, size: size * 0.75, color: Colors.white.withValues(alpha: 0.18)),
+            child: Icon(
+              icon,
+              size: size * 0.75,
+              color: Colors.white.withValues(alpha: 0.18),
+            ),
           ),
-          Center(child: Icon(icon, size: size * 0.44, color: Colors.white)),
+          Center(
+            child: Icon(icon, size: size * 0.44, color: Colors.white),
+          ),
         ],
       ),
     );

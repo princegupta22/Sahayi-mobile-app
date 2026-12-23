@@ -52,9 +52,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(S.read(context, errorKeyFor(e)))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(S.read(context, errorKeyFor(e)))));
     } finally {
       if (mounted) setState(() => _loading = false);
     }

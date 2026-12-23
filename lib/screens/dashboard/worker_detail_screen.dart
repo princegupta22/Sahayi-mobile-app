@@ -55,8 +55,9 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
     }
   }
 
-  Review? _myReview(String? uid) =>
-      uid == null ? null : _reviews.where((r) => r.reviewerId == uid).firstOrNull;
+  Review? _myReview(String? uid) => uid == null
+      ? null
+      : _reviews.where((r) => r.reviewerId == uid).firstOrNull;
 
   /// Opens the rating sheet; on success refreshes the reviews and the
   /// worker's average (recalculated by the database).
@@ -73,9 +74,11 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
       if (!mounted) return;
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-          content: Text(kDebugMode ? '$errorFallback ($e)' : errorFallback),
-        ));
+        ..showSnackBar(
+          SnackBar(
+            content: Text(kDebugMode ? '$errorFallback ($e)' : errorFallback),
+          ),
+        );
       return;
     }
     if (!mounted) return;
@@ -105,7 +108,8 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
     final lang = context.watch<LanguageProvider>().language;
     // Prefer the freshly loaded copy so the average updates after a review.
     final worker = context.select<WorkerDirectory, Worker>(
-      (d) => d.workers.where((w) => w.id == widget.worker.id).firstOrNull ??
+      (d) =>
+          d.workers.where((w) => w.id == widget.worker.id).firstOrNull ??
           widget.worker,
     );
     final uid = context.watch<AuthProvider>().userId;
@@ -160,11 +164,9 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                     child: GestureDetector(
                       onTap: worker.photoUrl == null || worker.photoUrl!.isEmpty
                           ? null
-                          : () => PhotoViewer.open(
-                                context,
-                                [worker.photoUrl!],
-                                heroTag: 'avatar_${worker.id}',
-                              ),
+                          : () => PhotoViewer.open(context, [
+                              worker.photoUrl!,
+                            ], heroTag: 'avatar_${worker.id}'),
                       child: worker.photoUrl == null || worker.photoUrl!.isEmpty
                           ? WorkerAvatar(worker: worker, size: 104)
                           : Hero(
@@ -186,8 +188,10 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                   ),
                   const SizedBox(height: 8),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFD9EFCF),
                       borderRadius: BorderRadius.circular(20),
@@ -207,8 +211,11 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.location_on_outlined,
-                          size: 15, color: AppColors.textSecondary),
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 15,
+                        color: AppColors.textSecondary,
+                      ),
                       const SizedBox(width: 3),
                       Text(
                         '${worker.city}, ${worker.country}',
@@ -278,12 +285,16 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
                 S.of(context, 'own_listing_no_rate'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                    color: AppColors.textSecondary, fontSize: 12.5),
+                  color: AppColors.textSecondary,
+                  fontSize: 12.5,
+                ),
               )
             else
               PrimaryButton(
-                label: S.of(context,
-                    mine == null ? 'rate_worker' : 'edit_review'),
+                label: S.of(
+                  context,
+                  mine == null ? 'rate_worker' : 'edit_review',
+                ),
                 icon: mine == null ? Icons.star_rounded : Icons.edit_outlined,
                 outlined: true,
                 onPressed: _openReviewSheet,
@@ -346,7 +357,10 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
           S.of(context, 'no_reviews_yet'),
           textAlign: TextAlign.center,
           style: const TextStyle(
-              color: AppColors.textSecondary, fontSize: 13, height: 1.45),
+            color: AppColors.textSecondary,
+            fontSize: 13,
+            height: 1.45,
+          ),
         ),
       );
     }
@@ -361,8 +375,12 @@ class _WorkerDetailScreenState extends State<WorkerDetailScreen> {
         if (_reviews.length > collapsed)
           TextButton(
             onPressed: () => setState(() => _showAll = !_showAll),
-            child: Text(S.of(
-                context, _showAll ? 'show_fewer_reviews' : 'show_all_reviews')),
+            child: Text(
+              S.of(
+                context,
+                _showAll ? 'show_fewer_reviews' : 'show_all_reviews',
+              ),
+            ),
           ),
       ],
     );
@@ -379,20 +397,20 @@ class _Stars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 1; i <= 5; i++)
-            Icon(
-              rating >= i - 0.25
-                  ? Icons.star_rounded
-                  : rating >= i - 0.75
-                      ? Icons.star_half_rounded
-                      : Icons.star_outline_rounded,
-              size: size,
-              color: AppColors.roof,
-            ),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (var i = 1; i <= 5; i++)
+        Icon(
+          rating >= i - 0.25
+              ? Icons.star_rounded
+              : rating >= i - 0.75
+              ? Icons.star_half_rounded
+              : Icons.star_outline_rounded,
+          size: size,
+          color: AppColors.roof,
+        ),
+    ],
+  );
 }
 
 /// Five big stars; tap or slide to choose 0.5 – 5.0 in half steps
@@ -401,8 +419,11 @@ class _StarPicker extends StatelessWidget {
   final double value;
   final bool enabled;
   final ValueChanged<double> onChanged;
-  const _StarPicker(
-      {required this.value, required this.enabled, required this.onChanged});
+  const _StarPicker({
+    required this.value,
+    required this.enabled,
+    required this.onChanged,
+  });
 
   static const _star = 46.0;
 
@@ -421,7 +442,9 @@ class _StarPicker extends StatelessWidget {
       child: SizedBox(
         width: _star * 5,
         height: _star + 8,
-        child: Center(child: _Stars(rating: value, size: _star)),
+        child: Center(
+          child: _Stars(rating: value, size: _star),
+        ),
       ),
     );
   }
@@ -459,7 +482,9 @@ class _RatingSummary extends StatelessWidget {
                 Text(
                   '${worker.ratingCount} ${S.of(context, 'reviews_label')}',
                   style: const TextStyle(
-                      color: AppColors.textSecondary, fontSize: 12.5),
+                    color: AppColors.textSecondary,
+                    fontSize: 12.5,
+                  ),
                 ),
               ],
             ),
@@ -474,16 +499,19 @@ class _ReviewTile extends StatelessWidget {
   final Review review;
   final bool isMine;
   final AppLanguage lang;
-  const _ReviewTile(
-      {required this.review, required this.isMine, required this.lang});
+  const _ReviewTile({
+    required this.review,
+    required this.isMine,
+    required this.lang,
+  });
 
   @override
   Widget build(BuildContext context) {
     final name = isMine
         ? S.of(context, 'you_label')
         : (review.reviewerName.isEmpty
-            ? S.of(context, 'sahayi_member')
-            : review.reviewerName);
+              ? S.of(context, 'sahayi_member')
+              : review.reviewerName);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -509,7 +537,9 @@ class _ReviewTile extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontWeight: FontWeight.w700, fontSize: 13.5),
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13.5,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Row(
@@ -519,7 +549,9 @@ class _ReviewTile extends StatelessWidget {
                         Text(
                           formatDayLabel(review.createdAt, lang),
                           style: const TextStyle(
-                              color: AppColors.textSecondary, fontSize: 11.5),
+                            color: AppColors.textSecondary,
+                            fontSize: 11.5,
+                          ),
                         ),
                       ],
                     ),
@@ -533,7 +565,10 @@ class _ReviewTile extends StatelessWidget {
             Text(
               review.comment.trim(),
               style: const TextStyle(
-                  color: AppColors.textSecondary, height: 1.5, fontSize: 13.5),
+                color: AppColors.textSecondary,
+                height: 1.5,
+                fontSize: 13.5,
+              ),
             ),
           ],
         ],
@@ -565,7 +600,10 @@ class _ReviewSheetState extends State<_ReviewSheet> {
     super.dispose();
   }
 
-  Future<void> _run(Future<void> Function() action, _ReviewResult result) async {
+  Future<void> _run(
+    Future<void> Function() action,
+    _ReviewResult result,
+  ) async {
     setState(() {
       _busy = true;
       _error = null;
@@ -606,7 +644,11 @@ class _ReviewSheetState extends State<_ReviewSheet> {
     final existing = widget.existing;
     return Padding(
       padding: EdgeInsets.fromLTRB(
-          20, 16, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
+        20,
+        16,
+        20,
+        20 + MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -663,9 +705,10 @@ class _ReviewSheetState extends State<_ReviewSheet> {
             ),
             if (_error != null) ...[
               const SizedBox(height: 4),
-              Text(_error!,
-                  style: const TextStyle(
-                      color: AppColors.danger, fontSize: 12.5)),
+              Text(
+                _error!,
+                style: const TextStyle(color: AppColors.danger, fontSize: 12.5),
+              ),
             ],
             const SizedBox(height: 14),
             PrimaryButton(
@@ -678,10 +721,13 @@ class _ReviewSheetState extends State<_ReviewSheet> {
                 child: TextButton(
                   onPressed: _busy
                       ? null
-                      : () => _run(() => ReviewsService.delete(existing.id),
-                          _ReviewResult.deleted),
+                      : () => _run(
+                          () => ReviewsService.delete(existing.id),
+                          _ReviewResult.deleted,
+                        ),
                   style: TextButton.styleFrom(
-                      foregroundColor: AppColors.danger),
+                    foregroundColor: AppColors.danger,
+                  ),
                   child: Text(S.of(context, 'delete_review')),
                 ),
               ),
@@ -710,12 +756,13 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        style: const TextStyle(
-            fontFamily: AppTheme.headingFont,
-            fontWeight: FontWeight.w800,
-            fontSize: AppTheme.headingSize),
-      );
+    text,
+    style: const TextStyle(
+      fontFamily: AppTheme.headingFont,
+      fontWeight: FontWeight.w800,
+      fontSize: AppTheme.headingSize,
+    ),
+  );
 }
 
 class _StatCard extends StatelessWidget {
@@ -754,7 +801,9 @@ class _StatCard extends StatelessWidget {
                 Text(
                   value,
                   style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w800),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 Text(
                   label,

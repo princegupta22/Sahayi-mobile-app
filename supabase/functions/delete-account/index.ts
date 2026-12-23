@@ -39,6 +39,31 @@ Deno.serve(async (req) => {
     }
   }
 
+  // Voice messages and documents live at <conversation-id>/<sender-id>/<file>.
+  // Both people's files go, because the whole conversation is deleted.
+  try {
+    const { data: chats } = await admin
+      .from("conversations")
+      .select("id, user_a, user_b")
+      .or(`user_a.eq.${user.id},user_b.eq.${user.id}`);
+    const bucket = admin.storage.from("chat-files");
+    for (const chat of chats ?? []) {
+      for (const sender of [chat.user_a, chat.user_b]) {
+        const folder = `${chat.id}/${sender}`;
+        while (true) {
+          const { data } = await bucket.list(folder, { limit: 1000 });
+          if (!data?.length) break;
+          const { error } = await bucket.remove(
+            data.map((f) => `${folder}/${f.name}`),
+          );
+          if (error) throw error;
+        }
+      }
+    }
+  } catch (e) {
+    console.error("storage cleanup failed (chat-files)", e);
+  }
+
   const { error } = await admin.auth.admin.deleteUser(user.id);
   if (error) {
     console.error("deleteUser failed", error);

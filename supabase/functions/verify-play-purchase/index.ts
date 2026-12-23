@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
     await req.json().catch(() => ({}));
   const purpose = toPurpose(rawPurpose);
   const cfg = PURPOSES[purpose];
-  if (product_id !== cfg.productId || typeof purchase_token !== "string" ||
+  if (!(cfg.productIds as readonly string[]).includes(product_id) || typeof purchase_token !== "string" ||
       purchase_token.length < 10) {
     return json({ error: "bad_request" }, 400);
   }
@@ -106,7 +106,7 @@ Deno.serve(async (req) => {
     console.error(e);
     return json({ error: "google_auth_failed" }, 500);
   }
-  const base = `${API}/applications/${PACKAGE}/purchases/products/${cfg.productId}/tokens/${
+  const base = `${API}/applications/${PACKAGE}/purchases/products/${product_id}/tokens/${
     encodeURIComponent(purchase_token)
   }`;
   const res = await fetch(base, { headers: { Authorization: `Bearer ${token}` } });
@@ -127,7 +127,7 @@ Deno.serve(async (req) => {
   const { error: insErr } = await admin.from("payments").upsert({
     user_id: user.id,
     provider: "google_play",
-    play_product_id: cfg.productId,
+    play_product_id: product_id,
     play_purchase_token: purchase_token,
     play_order_id: purchase.orderId ?? null,
     amount: cfg.amount,

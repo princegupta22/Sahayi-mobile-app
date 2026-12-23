@@ -68,6 +68,8 @@
 	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Sahayi needs access to your photos so you can add a profile picture and photos of your work.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Sahayi uses the microphone so you can record voice messages in chat.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Sahayi uses the camera so you can take a profile picture or a photo of your work.</string>
 	<key>LSApplicationQueriesSchemes</key>
