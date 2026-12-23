@@ -51,6 +51,14 @@ class ConversationsProvider extends ChangeNotifier {
     }
   }
 
+  /// Clears the chat for me only; the other person keeps their copy. A new
+  /// message brings the chat back, without the old history.
+  Future<void> deleteChat(String conversationId) async {
+    await supabase.rpc('delete_chat', params: {'cid': conversationId});
+    _items = _items.where((c) => c.id != conversationId).toList();
+    notifyListeners();
+  }
+
   Future<void> stop() async {
     final ch = _channel;
     _channel = null;

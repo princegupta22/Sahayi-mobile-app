@@ -233,7 +233,8 @@ class S {
     },
     'hold_to_record': {
       AppLanguage.english: 'Hold to record, release to send',
-      AppLanguage.malayalam: 'റെക്കോർഡ് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക, അയയ്ക്കാൻ വിടുക',
+      AppLanguage.malayalam:
+          'റെക്കോർഡ് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക, അയയ്ക്കാൻ വിടുക',
     },
     'slide_to_cancel': {
       AppLanguage.english: 'Slide to cancel',
@@ -241,7 +242,8 @@ class S {
     },
     'mic_denied': {
       AppLanguage.english: 'Microphone access is off. Turn it on in Settings.',
-      AppLanguage.malayalam: 'മൈക്രോഫോൺ ആക്‌സസ് ഓഫ് ആണ്. സെറ്റിംഗ്സിൽ ഓൺ ചെയ്യുക.',
+      AppLanguage.malayalam:
+          'മൈക്രോഫോൺ ആക്‌സസ് ഓഫ് ആണ്. സെറ്റിംഗ്സിൽ ഓൺ ചെയ്യുക.',
     },
     'record_failed': {
       AppLanguage.english: 'Recording failed. Try again.',
@@ -844,6 +846,36 @@ class S {
       AppLanguage.english: 'Tap or slide on the stars. Half stars work too.',
       AppLanguage.malayalam:
           'നക്ഷത്രങ്ങളിൽ തൊടുകയോ നീക്കുകയോ ചെയ്യുക. പകുതി നക്ഷത്രവും നൽകാം.',
+    },
+    'search_chats': {
+      AppLanguage.english: 'Search chats',
+      AppLanguage.malayalam: 'ചാറ്റുകൾ തിരയുക',
+    },
+    'no_chats_match': {
+      AppLanguage.english: 'No matching chats',
+      AppLanguage.malayalam: 'യോജിക്കുന്ന ചാറ്റുകളില്ല',
+    },
+    'delete_chat': {
+      AppLanguage.english: 'Delete chat',
+      AppLanguage.malayalam: 'ചാറ്റ് ഇല്ലാതാക്കുക',
+    },
+    'delete_chat_title': {
+      AppLanguage.english: 'Delete this chat?',
+      AppLanguage.malayalam: 'ഈ ചാറ്റ് ഇല്ലാതാക്കണോ?',
+    },
+    'delete_chat_body': {
+      AppLanguage.english:
+          'All messages in this chat will be removed for you. The other person will still have them. This cannot be undone.',
+      AppLanguage.malayalam:
+          'ഈ ചാറ്റിലെ എല്ലാ സന്ദേശങ്ങളും നിങ്ങൾക്ക് നീക്കം ചെയ്യപ്പെടും. മറ്റേയാൾക്ക് അവ തുടർന്നും കാണാം. ഇത് പഴയപടിയാക്കാനാവില്ല.',
+    },
+    'chat_deleted': {
+      AppLanguage.english: 'Chat deleted',
+      AppLanguage.malayalam: 'ചാറ്റ് ഇല്ലാതാക്കി',
+    },
+    'err_delete_chat': {
+      AppLanguage.english: 'Could not delete the chat. Please try again.',
+      AppLanguage.malayalam: 'ചാറ്റ് ഇല്ലാതാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.',
     },
   };
 

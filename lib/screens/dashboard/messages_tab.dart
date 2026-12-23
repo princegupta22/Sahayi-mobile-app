@@ -11,8 +11,25 @@ import '../../utils/time_format.dart';
 import '../../widgets/worker_avatar.dart';
 import 'chat_screen.dart';
 
-class MessagesTab extends StatelessWidget {
+class MessagesTab extends StatefulWidget {
   const MessagesTab({super.key});
+
+  @override
+  State<MessagesTab> createState() => _MessagesTabState();
+}
+
+class _MessagesTabState extends State<MessagesTab> {
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _setQuery(String value) =>
+      setState(() => _query = value.trim().toLowerCase());
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +56,33 @@ class MessagesTab extends StatelessWidget {
         subtitle: S.of(context, 'no_conversations_hint'),
       );
     } else {
+      // Matches the person's name or the last message shown on the tile.
+      final matches = convos.items
+          .where(
+            (c) =>
+                c.otherName.toLowerCase().contains(_query) ||
+                c.lastMessage.toLowerCase().contains(_query),
+          )
+          .toList();
       body = RefreshIndicator(
         color: AppColors.leaf,
         onRefresh: convos.load,
-        child: ListView.separated(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-          itemCount: convos.items.length,
-          separatorBuilder: (_, i) => const SizedBox(height: 10),
-          itemBuilder: (context, i) => _ConversationTile(item: convos.items[i]),
-        ),
+        child: matches.isEmpty
+            ? _Message(
+                icon: Icons.search_off_rounded,
+                title: S.of(context, 'no_chats_match'),
+              )
+            : ListView.separated(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                itemCount: matches.length,
+                separatorBuilder: (_, i) => const SizedBox(height: 10),
+                itemBuilder: (context, i) => _ConversationTile(
+                  key: ValueKey(matches[i].id),
+                  item: matches[i],
+                ),
+              ),
       );
     }
 
@@ -65,6 +100,30 @@ class MessagesTab extends StatelessWidget {
             ),
           ),
         ),
+        if (convos.items.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: TextField(
+              controller: _search,
+              onChanged: _setQuery,
+              textInputAction: TextInputAction.search,
+              onTapOutside: (_) => FocusScope.of(context).unfocus(),
+              decoration: InputDecoration(
+                hintText: S.of(context, 'search_chats'),
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _query.isEmpty
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.close_rounded),
+                        tooltip: S.of(context, 'close'),
+                        onPressed: () {
+                          _search.clear();
+                          _setQuery('');
+                        },
+                      ),
+              ),
+            ),
+          ),
         Expanded(child: body),
       ],
     );
@@ -119,11 +178,44 @@ class _Message extends StatelessWidget {
 
 class _ConversationTile extends StatelessWidget {
   final ConversationSummary item;
-  const _ConversationTile({required this.item});
+  const _ConversationTile({super.key, required this.item});
+
+  Future<void> _confirmDelete(BuildContext context) async {
+    final convos = context.read<ConversationsProvider>();
+    final messenger = ScaffoldMessenger.of(context);
+    final deleted = S.read(context, 'chat_deleted');
+    final failed = S.read(context, 'err_delete_chat');
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(S.read(context, 'delete_chat_title')),
+        content: Text(S.read(context, 'delete_chat_body')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(S.read(context, 'cancel')),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: Colors.red.shade700),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(S.read(context, 'delete_chat')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await convos.deleteChat(item.id);
+      messenger.showSnackBar(SnackBar(content: Text(deleted)));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      onLongPress: () => _confirmDelete(context),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => ChatScreen(
@@ -226,6 +318,19 @@ class _ConversationTile extends StatelessWidget {
                   )
                 else
                   const SizedBox(height: 18),
+              ],
+            ),
+            PopupMenuButton<void>(
+              icon: const Icon(
+                Icons.more_vert_rounded,
+                color: AppColors.textSecondary,
+              ),
+              padding: EdgeInsets.zero,
+              itemBuilder: (_) => [
+                PopupMenuItem<void>(
+                  onTap: () => _confirmDelete(context),
+                  child: Text(S.read(context, 'delete_chat')),
+                ),
               ],
             ),
           ],

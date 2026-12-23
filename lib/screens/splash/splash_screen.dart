@@ -40,7 +40,6 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
-  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
@@ -48,7 +47,9 @@ class _SplashScreenState extends State<SplashScreen>
     _precached = true;
 
     precacheImage(const AssetImage('assets/logo.png'), context)
-        .timeout(const Duration(seconds: 3))
+        // Waiting (max 350ms) + animation (1400ms) + fade (250ms) keeps the
+        // whole splash within 2 seconds.
+        .timeout(const Duration(milliseconds: 350))
         .then<void>(
           (_) {
             if (mounted) _c.forward();
