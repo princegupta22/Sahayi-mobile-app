@@ -4,10 +4,12 @@ import '../../l10n/app_language.dart';
 import '../../l10n/strings.dart';
 import '../../models/message.dart';
 import '../../providers/conversations_provider.dart';
+import '../../providers/worker_directory.dart';
 import '../../services/app_errors.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/time_format.dart';
+import '../../widgets/block_actions.dart';
 import '../../widgets/worker_avatar.dart';
 import 'chat_screen.dart';
 
@@ -214,6 +216,13 @@ class _ConversationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final designation = context
+        .watch<WorkerDirectory>()
+        .byUserId(item.otherUserId)
+        ?.serviceLabel(context.watch<LanguageProvider>().language);
+    final blockedByMe = context.watch<ConversationsProvider>().isBlockedByMe(
+      item.otherUserId,
+    );
     return GestureDetector(
       onLongPress: () => _confirmDelete(context),
       onTap: () => Navigator.of(context).push(
@@ -261,6 +270,17 @@ class _ConversationTile extends StatelessWidget {
                       fontSize: 15,
                     ),
                   ),
+                  if (designation != null)
+                    Text(
+                      designation,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.leaf,
+                      ),
+                    ),
                   const SizedBox(height: 4),
                   Text(
                     item.lastMessage,
@@ -327,6 +347,16 @@ class _ConversationTile extends StatelessWidget {
               ),
               padding: EdgeInsets.zero,
               itemBuilder: (_) => [
+                PopupMenuItem<void>(
+                  onTap: () => changeBlock(
+                    context,
+                    userId: item.otherUserId,
+                    block: !blockedByMe,
+                  ),
+                  child: Text(
+                    S.read(context, blockedByMe ? 'unblock' : 'block'),
+                  ),
+                ),
                 PopupMenuItem<void>(
                   onTap: () => _confirmDelete(context),
                   child: Text(S.read(context, 'delete_chat')),

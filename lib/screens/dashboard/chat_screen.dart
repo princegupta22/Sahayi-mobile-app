@@ -10,10 +10,12 @@ import '../../l10n/app_language.dart';
 import '../../l10n/strings.dart';
 import '../../models/message.dart';
 import '../../providers/conversations_provider.dart';
+import '../../providers/worker_directory.dart';
 import '../../services/app_errors.dart';
 import '../../services/chat_files.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/time_format.dart';
+import '../../widgets/block_actions.dart';
 import '../../widgets/chat_attachments.dart';
 import '../../widgets/chat_composer.dart';
 import '../../widgets/worker_avatar.dart';
@@ -22,7 +24,6 @@ class ChatScreen extends StatefulWidget {
   final String otherUserId;
   final String otherName;
   final String? otherAvatarUrl;
-  final String? subtitle;
   final String? conversationId;
 
   const ChatScreen({
@@ -30,7 +31,6 @@ class ChatScreen extends StatefulWidget {
     required this.otherUserId,
     required this.otherName,
     this.otherAvatarUrl,
-    this.subtitle,
     this.conversationId,
   });
 
@@ -53,6 +53,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    context.read<ConversationsProvider>().loadBlocks();
     _open();
   }
 
@@ -125,13 +126,22 @@ class _ChatScreenState extends State<ChatScreen> {
     ).showSnackBar(SnackBar(content: Text(S.read(context, key))));
   }
 
-  void _showSendError(Object e) {
-    // RLS rejects the insert or upload when the other person turned messages
-    // off.
-    final blocked =
+  Future<void> _showSendError(Object e) async {
+    // RLS rejects the insert or upload when either person blocked the other,
+    // or the other person turned messages off.
+    final rejected =
         (e is PostgrestException && e.code == '42501') ||
         (e is StorageException && e.statusCode == '403');
-    _showSnack(blocked ? 'messages_disabled' : 'send_failed');
+    if (!rejected) return _showSnack('send_failed');
+    final convos = context.read<ConversationsProvider>();
+    await convos.loadBlocks();
+    if (!mounted) return;
+    // A block is explained by the bar that replaces the message box.
+    if (convos.isBlockedByMe(widget.otherUserId) ||
+        convos.hasBlockedMe(widget.otherUserId)) {
+      return;
+    }
+    _showSnack('messages_disabled');
   }
 
   Future<void> _upload(Future<void> Function(String conversationId) job) async {
@@ -202,6 +212,13 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final convos = context.watch<ConversationsProvider>();
+    final blockedByMe = convos.isBlockedByMe(widget.otherUserId);
+    final blockedMe = convos.hasBlockedMe(widget.otherUserId);
+    final designation = context
+        .watch<WorkerDirectory>()
+        .byUserId(widget.otherUserId)
+        ?.serviceLabel(context.watch<LanguageProvider>().language);
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
@@ -227,9 +244,10 @@ class _ChatScreenState extends State<ChatScreen> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  if (widget.subtitle != null)
+                  if (designation != null)
                     Text(
-                      widget.subtitle!,
+                      designation,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 11.5,
                         color: AppColors.textSecondary,
@@ -240,18 +258,48 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
           ],
         ),
+        actions: [
+          PopupMenuButton<void>(
+            itemBuilder: (_) => [
+              PopupMenuItem<void>(
+                onTap: () => changeBlock(
+                  context,
+                  userId: widget.otherUserId,
+                  block: !blockedByMe,
+                ),
+                child: Text(S.read(context, blockedByMe ? 'unblock' : 'block')),
+              ),
+            ],
+          ),
+        ],
       ),
       body: Column(
         children: [
           Expanded(child: _buildMessages()),
-          ChatComposer(
-            input: _input,
-            onSendText: _send,
-            onAttach: _attachDocument,
-            onRecordStart: _playback.stop,
-            onSendVoice: _sendVoice,
-            busy: _uploading,
-          ),
+          if (blockedByMe)
+            _BlockedBar(
+              text: S.of(context, 'you_blocked'),
+              onUnblock: () => changeBlock(
+                context,
+                userId: widget.otherUserId,
+                block: false,
+              ),
+            )
+          else if (blockedMe)
+            _BlockedBar(
+              text: S
+                  .of(context, 'blocked_you')
+                  .replaceAll('{name}', widget.otherName),
+            )
+          else
+            ChatComposer(
+              input: _input,
+              onSendText: _send,
+              onAttach: _attachDocument,
+              onRecordStart: _playback.stop,
+              onSendVoice: _sendVoice,
+              busy: _uploading,
+            ),
         ],
       ),
     );
@@ -338,6 +386,47 @@ class _ChatScreenState extends State<ChatScreen> {
           itemBuilder: (context, i) => items[items.length - 1 - i],
         );
       },
+    );
+  }
+}
+
+/// Takes the place of the message box while either person is blocked.
+class _BlockedBar extends StatelessWidget {
+  final String text;
+
+  /// Only the person who blocked gets an Unblock button.
+  final VoidCallback? onUnblock;
+  const _BlockedBar({required this.text, this.onUnblock});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.divider)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                text,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.textSecondary),
+              ),
+              if (onUnblock != null)
+                TextButton(
+                  onPressed: onUnblock,
+                  child: Text(S.of(context, 'unblock')),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

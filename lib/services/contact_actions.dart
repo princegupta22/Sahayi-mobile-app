@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../config/supabase_config.dart';
-import '../l10n/app_language.dart';
 import '../l10n/strings.dart';
 import '../models/worker.dart';
 import '../providers/auth_provider.dart';
@@ -57,9 +56,6 @@ Future<void> messageWorker(BuildContext context, Worker worker) async {
         otherUserId: worker.userId,
         otherName: worker.name,
         otherAvatarUrl: worker.photoUrl,
-        subtitle: worker.serviceLabel(
-          context.read<LanguageProvider>().language,
-        ),
       ),
     ),
   );

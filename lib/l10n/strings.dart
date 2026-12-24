@@ -877,6 +877,44 @@ class S {
       AppLanguage.english: 'Could not delete the chat. Please try again.',
       AppLanguage.malayalam: 'ചാറ്റ് ഇല്ലാതാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.',
     },
+    'block': {
+      AppLanguage.english: 'Block',
+      AppLanguage.malayalam: 'ബ്ലോക്ക് ചെയ്യുക',
+    },
+    'unblock': {
+      AppLanguage.english: 'Unblock',
+      AppLanguage.malayalam: 'അൺബ്ലോക്ക് ചെയ്യുക',
+    },
+    'block_title': {
+      AppLanguage.english: 'Block this contact?',
+      AppLanguage.malayalam: 'ഈ കോൺടാക്റ്റ് ബ്ലോക്ക് ചെയ്യണോ?',
+    },
+    'block_body': {
+      AppLanguage.english:
+          'Neither of you will be able to send messages or call until you unblock. They will see that you blocked them.',
+      AppLanguage.malayalam:
+          'അൺബ്ലോക്ക് ചെയ്യുന്നതുവരെ രണ്ടുപേർക്കും സന്ദേശം അയയ്ക്കാനോ വിളിക്കാനോ കഴിയില്ല. നിങ്ങൾ ബ്ലോക്ക് ചെയ്തെന്ന് അവർക്ക് കാണാം.',
+    },
+    'you_blocked': {
+      AppLanguage.english: 'You blocked this contact',
+      AppLanguage.malayalam: 'നിങ്ങൾ ഈ കോൺടാക്റ്റ് ബ്ലോക്ക് ചെയ്തു',
+    },
+    'blocked_you': {
+      AppLanguage.english: '{name} has blocked you',
+      AppLanguage.malayalam: '{name} നിങ്ങളെ ബ്ലോക്ക് ചെയ്തു',
+    },
+    'contact_blocked': {
+      AppLanguage.english: 'Contact blocked',
+      AppLanguage.malayalam: 'കോൺടാക്റ്റ് ബ്ലോക്ക് ചെയ്തു',
+    },
+    'contact_unblocked': {
+      AppLanguage.english: 'Contact unblocked',
+      AppLanguage.malayalam: 'കോൺടാക്റ്റ് അൺബ്ലോക്ക് ചെയ്തു',
+    },
+    'err_block': {
+      AppLanguage.english: 'Could not update the block. Please try again.',
+      AppLanguage.malayalam: 'ബ്ലോക്ക് മാറ്റാനായില്ല. വീണ്ടും ശ്രമിക്കുക.',
+    },
   };
 
   static String of(BuildContext context, String key) {

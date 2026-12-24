@@ -27,6 +27,10 @@ class WorkerDirectory extends ChangeNotifier {
 
   List<Worker> get workers => List.unmodifiable(_workers);
   Worker? get myListing => _myListing;
+
+  /// The listing of this user, or null if they are not a worker.
+  Worker? byUserId(String userId) =>
+      _workers.where((w) => w.userId == userId).firstOrNull;
   bool get loading => _loading;
   Object? get error => _error;
 
